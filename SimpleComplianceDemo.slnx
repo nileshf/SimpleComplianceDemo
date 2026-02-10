@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="SimpleComplianceDemo.Api/SimpleComplianceDemo.Api.csproj" />
+  <Project Path="SimpleComplianceDemo.Application/SimpleComplianceDemo.Application.csproj" />
+  <Project Path="SimpleComplianceDemo.Domain/SimpleComplianceDemo.Domain.csproj" />
+  <Project Path="SimpleComplianceDemo.Infrastructure/SimpleComplianceDemo.Infrastructure.csproj" />
+</Solution>

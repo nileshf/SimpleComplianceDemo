@@ -1,0 +1,109 @@
+meta {
+  name: Create Entity
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/{{apiVersion}}/entities
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "name": "John Doe",
+    "identificationNumber": "8001015009087",
+    "email": "john.doe@example.com",
+    "phoneNumber": "+27821234567",
+    "transactionValue": 7500.00
+  }
+}
+
+assert {
+  res.status: eq 201
+  res.body.id: isDefined
+  res.body.name: eq "John Doe"
+  res.body.status: eq "Draft"
+  res.body.tenantId: isDefined
+}
+
+script:post-response {
+  if (res.status === 201 && res.body.id) {
+    // Save entity ID for subsequent requests
+    bru.setEnvVar("entityId", res.body.id);
+    
+    console.log("✅ Entity created successfully!");
+    console.log("Entity ID:", res.body.id);
+    console.log("Status:", res.body.status);
+  } else {
+    console.error("❌ Entity creation failed!");
+  }
+}
+
+docs {
+  # Create Entity
+  
+  Creates a new entity in Draft status.
+  
+  ## Authentication
+  Requires: **Agent** role
+  
+  ## Request Body
+  - **name** (required): Full name (1-200 characters)
+  - **identificationNumber** (required): ID number or passport (1-100 characters)
+  - **email** (required): Valid email address
+  - **phoneNumber** (optional): Phone number
+  - **transactionValue** (optional): Transaction value for approval routing
+  
+  ## Response
+  - **id**: Entity unique identifier (GUID)
+  - **name**: Entity name
+  - **identificationNumber**: ID/passport number
+  - **email**: Email address
+  - **phoneNumber**: Phone number
+  - **status**: Entity status (Draft)
+  - **transactionValue**: Transaction value
+  - **tenantId**: Tenant identifier
+  - **createdDate**: Creation timestamp
+  
+  ## Tenant-Specific Examples
+  
+  ### RICA (Telecom) - SIM Card Registration
+  ```json
+  {
+    "name": "John Doe",
+    "identificationNumber": "8001015009087",
+    "email": "john.doe@example.com",
+    "phoneNumber": "+27821234567"
+  }
+  ```
+  
+  ### FICA (Banking) - Account Opening
+  ```json
+  {
+    "name": "Jane Smith",
+    "identificationNumber": "8505205009088",
+    "email": "jane.smith@example.com",
+    "transactionValue": 15000.00
+  }
+  ```
+  
+  ### Travel - Passport Verification
+  ```json
+  {
+    "name": "Bob Johnson",
+    "identificationNumber": "A12345678",
+    "email": "bob.johnson@example.com"
+  }
+  ```
+  
+  ## Notes
+  - Entity ID is automatically saved to environment variable `entityId`
+  - Entity starts in Draft status
+  - Use "Trigger Verification" to move to next status
+}

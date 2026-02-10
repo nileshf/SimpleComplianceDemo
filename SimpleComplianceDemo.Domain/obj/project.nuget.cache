@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "dgSpecHash": "ExhYWNswORU=",
+  "success": true,
+  "projectFilePath": "C:\\Demo\\SimpleComplianceDemo\\SimpleComplianceDemo.Domain\\SimpleComplianceDemo.Domain.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\A243450\\.nuget\\packages\\microsoft.extensions.dependencyinjection.abstractions\\10.0.2\\microsoft.extensions.dependencyinjection.abstractions.10.0.2.nupkg.sha512",
+    "C:\\Users\\A243450\\.nuget\\packages\\microsoft.extensions.logging.abstractions\\10.0.2\\microsoft.extensions.logging.abstractions.10.0.2.nupkg.sha512",
+    "C:\\Users\\A243450\\.nuget\\packages\\system.diagnostics.diagnosticsource\\10.0.2\\system.diagnostics.diagnosticsource.10.0.2.nupkg.sha512"
+  ],
+  "logs": []
+}

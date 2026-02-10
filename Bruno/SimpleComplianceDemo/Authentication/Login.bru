@@ -1,0 +1,81 @@
+meta {
+  name: Login
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/{{apiVersion}}/auth/login
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "agent@{{tenantSubdomain}}.demo",
+    "password": "Agent123!",
+    "tenantSubdomain": "{{tenantSubdomain}}"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.accessToken: isDefined
+  res.body.expiresIn: isDefined
+  res.body.user: isDefined
+  res.body.user.email: isDefined
+  res.body.user.role: isDefined
+}
+
+script:post-response {
+  if (res.status === 200 && res.body.accessToken) {
+    // Save access token to environment
+    bru.setEnvVar("accessToken", res.body.accessToken);
+    
+    // Calculate token expiry time (15 minutes from now)
+    const expiryTime = Date.now() + (res.body.expiresIn * 1000);
+    bru.setEnvVar("tokenExpiry", expiryTime.toString());
+    
+    console.log("✅ Login successful!");
+    console.log("Token expires in:", res.body.expiresIn, "seconds");
+    console.log("User:", res.body.user.email);
+    console.log("Role:", res.body.user.role);
+  } else {
+    console.error("❌ Login failed!");
+  }
+}
+
+docs {
+  # Login
+  
+  Authenticates a user and returns a JWT access token.
+  
+  ## Request Body
+  - **email** (required): User email address
+  - **password** (required): User password
+  - **tenantSubdomain** (optional): Tenant subdomain (rica, fica, travel)
+  
+  ## Response
+  - **accessToken**: JWT access token (15-minute expiration)
+  - **expiresIn**: Token expiration time in seconds (900)
+  - **user**: User details (id, email, username, role)
+  
+  ## Demo Credentials
+  
+  ### RICA Tenant (Telecom)
+  - Agent: agent@rica.demo / Agent123!
+  - Manager: manager@rica.demo / Manager123!
+  
+  ### FICA Tenant (Banking)
+  - Agent: agent@fica.demo / Agent123!
+  - Manager: manager@fica.demo / Manager123!
+  
+  ### Travel Tenant
+  - Agent: agent@travel.demo / Agent123!
+  - Manager: manager@travel.demo / Manager123!
+  
+  ## Notes
+  - Token is automatically saved to environment variable `accessToken`
+  - Token expiry is saved to `tokenExpiry` for auto-refresh logic
+  - All subsequent requests will use this token for authentication
+}

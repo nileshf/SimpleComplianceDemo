@@ -1,0 +1,700 @@
+{
+    "info": {
+        "_postman_id": "simple-compliance-demo-001",
+        "name": "Simple Compliance Demo API",
+        "description": "Complete API collection for the Simple Compliance Demo - a multi-tenant platform demonstrating configuration-driven architecture for RICA, FICA, and Travel compliance workflows.",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "auth": {
+        "type": "bearer",
+        "bearer": [
+            {
+                "key": "token",
+                "value": "{{accessToken}}",
+                "type": "string"
+            }
+        ]
+    },
+    "variable": [
+        {
+            "key": "baseUrl",
+            "value": "http://localhost:5108",
+            "type": "string"
+        },
+        {
+            "key": "apiVersion",
+            "value": "v1",
+            "type": "string"
+        },
+        {
+            "key": "accessToken",
+            "value": "",
+            "type": "string"
+        },
+        {
+            "key": "tenantSubdomain",
+            "value": "rica",
+            "type": "string"
+        },
+        {
+            "key": "entityId",
+            "value": "",
+            "type": "string"
+        },
+        {
+            "key": "approvalId",
+            "value": "",
+            "type": "string"
+        },
+        {
+            "key": "tokenExpiry",
+            "value": "0",
+            "type": "string"
+        }
+    ],
+    "item": [
+        {
+            "name": "Authentication",
+            "item": [
+                {
+                    "name": "Login",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "// Test: Status code is 200",
+                                    "pm.test(\"Status code is 200\", function () {",
+                                    "    pm.response.to.have.status(200);",
+                                    "});",
+                                    "",
+                                    "// Test: Response time is less than 500ms",
+                                    "pm.test(\"Response time is less than 500ms\", function () {",
+                                    "    pm.expect(pm.response.responseTime).to.be.below(500);",
+                                    "});",
+                                    "",
+                                    "// Test: Response has required fields",
+                                    "pm.test(\"Response has required fields\", function () {",
+                                    "    const jsonData = pm.response.json();",
+                                    "    pm.expect(jsonData).to.have.property('accessToken');",
+                                    "    pm.expect(jsonData).to.have.property('expiresIn');",
+                                    "    pm.expect(jsonData).to.have.property('user');",
+                                    "});",
+                                    "",
+                                    "// Save access token and expiry",
+                                    "if (pm.response.code === 200) {",
+                                    "    const jsonData = pm.response.json();",
+                                    "    pm.collectionVariables.set(\"accessToken\", jsonData.accessToken);",
+                                    "    pm.collectionVariables.set(\"tokenExpiry\", Date.now() + (jsonData.expiresIn * 1000));",
+                                    "    console.log(\"Access token saved:\", jsonData.accessToken.substring(0, 20) + \"...\");",
+                                    "}"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "auth": {
+                            "type": "noauth"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"email\": \"agent@{{tenantSubdomain}}.demo\",\n  \"password\": \"Agent123!\",\n  \"tenantSubdomain\": \"{{tenantSubdomain}}\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/api/{{apiVersion}}/auth/login",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "{{apiVersion}}",
+                                "auth",
+                                "login"
+                            ]
+                        },
+                        "description": "Authenticate a user and receive a JWT access token. The token is automatically saved to collection variables for use in subsequent requests.\n\n**Credentials:**\n- RICA Agent: agent@rica.demo / Agent123!\n- FICA Agent: agent@fica.demo / Agent123!\n- Travel Agent: agent@travel.demo / Agent123!\n- Manager: manager@{tenant}.demo / Manager123!"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Logout",
+                    "request": {
+                        "method": "POST",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/{{apiVersion}}/auth/logout",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "{{apiVersion}}",
+                                "auth",
+                                "logout"
+                            ]
+                        },
+                        "description": "Logout the current user and invalidate the access token."
+                    },
+                    "response": []
+                }
+            ],
+            "description": "Authentication endpoints for login and logout"
+        },
+        {
+            "name": "Entities",
+            "item": [
+                {
+                    "name": "Create Entity",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "pm.test(\"Status code is 201\", function () {",
+                                    "    pm.response.to.have.status(201);",
+                                    "});",
+                                    "",
+                                    "pm.test(\"Response has entity ID\", function () {",
+                                    "    const jsonData = pm.response.json();",
+                                    "    pm.expect(jsonData).to.have.property('id');",
+                                    "    pm.collectionVariables.set(\"entityId\", jsonData.id);",
+                                    "});",
+                                    "",
+                                    "pm.test(\"Entity status is Draft\", function () {",
+                                    "    const jsonData = pm.response.json();",
+                                    "    pm.expect(jsonData.status).to.eql(\"Draft\");",
+                                    "});"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"name\": \"John Doe\",\n  \"identificationNumber\": \"8001015009087\",\n  \"email\": \"john.doe@example.com\",\n  \"phoneNumber\": \"+27821234567\",\n  \"transactionValue\": 500\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/api/{{apiVersion}}/entities",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "{{apiVersion}}",
+                                "entities"
+                            ]
+                        },
+                        "description": "Create a new entity (Customer/Account Holder/Traveler). Requires Agent role.\n\n**RICA/FICA**: Use South African ID number (13 digits)\n**Travel**: Use passport number"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Get Entity by ID",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "pm.test(\"Status code is 200\", function () {",
+                                    "    pm.response.to.have.status(200);",
+                                    "});",
+                                    "",
+                                    "pm.test(\"Response has entity details\", function () {",
+                                    "    const jsonData = pm.response.json();",
+                                    "    pm.expect(jsonData).to.have.property('id');",
+                                    "    pm.expect(jsonData).to.have.property('name');",
+                                    "    pm.expect(jsonData).to.have.property('status');",
+                                    "});"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/{{apiVersion}}/entities/{{entityId}}",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "{{apiVersion}}",
+                                "entities",
+                                "{{entityId}}"
+                            ]
+                        },
+                        "description": "Retrieve a specific entity by ID. Available to all authenticated users."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Get All Entities",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "pm.test(\"Status code is 200\", function () {",
+                                    "    pm.response.to.have.status(200);",
+                                    "});",
+                                    "",
+                                    "pm.test(\"Response has pagination\", function () {",
+                                    "    const jsonData = pm.response.json();",
+                                    "    pm.expect(jsonData).to.have.property('items');",
+                                    "    pm.expect(jsonData).to.have.property('totalCount');",
+                                    "    pm.expect(jsonData).to.have.property('pageNumber');",
+                                    "    pm.expect(jsonData).to.have.property('pageSize');",
+                                    "});"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/{{apiVersion}}/entities?pageNumber=1&pageSize=10&status=",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "{{apiVersion}}",
+                                "entities"
+                            ],
+                            "query": [
+                                {
+                                    "key": "pageNumber",
+                                    "value": "1"
+                                },
+                                {
+                                    "key": "pageSize",
+                                    "value": "10"
+                                },
+                                {
+                                    "key": "status",
+                                    "value": "",
+                                    "description": "Filter by status: Draft, Verified, PendingApproval, Approved, Rejected, Active"
+                                }
+                            ]
+                        },
+                        "description": "Retrieve all entities with pagination and optional status filtering. Available to all authenticated users."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Trigger Verification",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "pm.test(\"Status code is 200\", function () {",
+                                    "    pm.response.to.have.status(200);",
+                                    "});",
+                                    "",
+                                    "pm.test(\"Entity status updated\", function () {",
+                                    "    const jsonData = pm.response.json();",
+                                    "    pm.expect(jsonData.status).to.be.oneOf([\"Verified\", \"PendingApproval\"]);",
+                                    "});",
+                                    "",
+                                    "pm.test(\"Verification result present\", function () {",
+                                    "    const jsonData = pm.response.json();",
+                                    "    pm.expect(jsonData).to.have.property('verificationResult');",
+                                    "});"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "POST",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/{{apiVersion}}/entities/{{entityId}}/verify",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "{{apiVersion}}",
+                                "entities",
+                                "{{entityId}}",
+                                "verify"
+                            ]
+                        },
+                        "description": "Trigger verification for an entity. Requires Agent role.\n\n**Outcomes:**\n- **Verified**: Verification passed and no approval needed\n- **PendingApproval**: Verification failed OR approval threshold exceeded"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Activate Entity",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "pm.test(\"Status code is 200\", function () {",
+                                    "    pm.response.to.have.status(200);",
+                                    "});",
+                                    "",
+                                    "pm.test(\"Entity status is Active\", function () {",
+                                    "    const jsonData = pm.response.json();",
+                                    "    pm.expect(jsonData.status).to.eql(\"Active\");",
+                                    "});"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "POST",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/{{apiVersion}}/entities/{{entityId}}/activate",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "{{apiVersion}}",
+                                "entities",
+                                "{{entityId}}",
+                                "activate"
+                            ]
+                        },
+                        "description": "Activate an approved entity. Requires Agent role.\n\n**Prerequisites:**\n- Entity must be in Approved status\n- Only Agents can activate entities"
+                    },
+                    "response": []
+                }
+            ],
+            "description": "Entity management endpoints for creating, retrieving, verifying, and activating entities"
+        },
+        {
+            "name": "Approvals",
+            "item": [
+                {
+                    "name": "Get Pending Approvals",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "pm.test(\"Status code is 200\", function () {",
+                                    "    pm.response.to.have.status(200);",
+                                    "});",
+                                    "",
+                                    "pm.test(\"Response has pagination\", function () {",
+                                    "    const jsonData = pm.response.json();",
+                                    "    pm.expect(jsonData).to.have.property('items');",
+                                    "    pm.expect(jsonData).to.have.property('totalCount');",
+                                    "});",
+                                    "",
+                                    "// Save first approval ID if available",
+                                    "const jsonData = pm.response.json();",
+                                    "if (jsonData.items && jsonData.items.length > 0) {",
+                                    "    pm.collectionVariables.set(\"approvalId\", jsonData.items[0].id);",
+                                    "}"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/{{apiVersion}}/approvals?pageNumber=1&pageSize=10",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "{{apiVersion}}",
+                                "approvals"
+                            ],
+                            "query": [
+                                {
+                                    "key": "pageNumber",
+                                    "value": "1"
+                                },
+                                {
+                                    "key": "pageSize",
+                                    "value": "10"
+                                }
+                            ]
+                        },
+                        "description": "Retrieve all pending approvals with pagination. Requires Manager role."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Approve Entity",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "pm.test(\"Status code is 200\", function () {",
+                                    "    pm.response.to.have.status(200);",
+                                    "});",
+                                    "",
+                                    "pm.test(\"Approval is approved\", function () {",
+                                    "    const jsonData = pm.response.json();",
+                                    "    pm.expect(jsonData.isApproved).to.be.true;",
+                                    "});",
+                                    "",
+                                    "pm.test(\"Decision date present\", function () {",
+                                    "    const jsonData = pm.response.json();",
+                                    "    pm.expect(jsonData).to.have.property('decisionDate');",
+                                    "});"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"comments\": \"Approved after verification\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/api/{{apiVersion}}/approvals/{{approvalId}}/approve",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "{{apiVersion}}",
+                                "approvals",
+                                "{{approvalId}}",
+                                "approve"
+                            ]
+                        },
+                        "description": "Approve a pending entity. Requires Manager role.\n\n**Result**: Entity status changes to Approved and can be activated by an Agent."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Reject Entity",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "pm.test(\"Status code is 200\", function () {",
+                                    "    pm.response.to.have.status(200);",
+                                    "});",
+                                    "",
+                                    "pm.test(\"Approval is rejected\", function () {",
+                                    "    const jsonData = pm.response.json();",
+                                    "    pm.expect(jsonData.isApproved).to.be.false;",
+                                    "});",
+                                    "",
+                                    "pm.test(\"Rejection comments present\", function () {",
+                                    "    const jsonData = pm.response.json();",
+                                    "    pm.expect(jsonData.comments).to.not.be.empty;",
+                                    "});"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"comments\": \"Rejected due to invalid documentation\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/api/{{apiVersion}}/approvals/{{approvalId}}/reject",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "{{apiVersion}}",
+                                "approvals",
+                                "{{approvalId}}",
+                                "reject"
+                            ]
+                        },
+                        "description": "Reject a pending entity. Requires Manager role.\n\n**Required**: Rejection reason must be provided in comments.\n**Result**: Entity status changes to Rejected and cannot be activated."
+                    },
+                    "response": []
+                }
+            ],
+            "description": "Approval management endpoints for managers to approve or reject entities"
+        },
+        {
+            "name": "Health Checks",
+            "item": [
+                {
+                    "name": "Health",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "pm.test(\"Status code is 200\", function () {",
+                                    "    pm.response.to.have.status(200);",
+                                    "});",
+                                    "",
+                                    "pm.test(\"Health status is Healthy\", function () {",
+                                    "    const jsonData = pm.response.json();",
+                                    "    pm.expect(jsonData.status).to.eql(\"Healthy\");",
+                                    "});"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "auth": {
+                            "type": "noauth"
+                        },
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/{{apiVersion}}/health",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "{{apiVersion}}",
+                                "health"
+                            ]
+                        },
+                        "description": "Basic health check endpoint. Returns the health status of the service."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Ready",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "pm.test(\"Status code is 200\", function () {",
+                                    "    pm.response.to.have.status(200);",
+                                    "});"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "auth": {
+                            "type": "noauth"
+                        },
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/{{apiVersion}}/health/ready",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "{{apiVersion}}",
+                                "health",
+                                "ready"
+                            ]
+                        },
+                        "description": "Readiness check endpoint. Returns whether the service is ready to accept requests."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Live",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "pm.test(\"Status code is 200\", function () {",
+                                    "    pm.response.to.have.status(200);",
+                                    "});"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "auth": {
+                            "type": "noauth"
+                        },
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/{{apiVersion}}/health/live",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "{{apiVersion}}",
+                                "health",
+                                "live"
+                            ]
+                        },
+                        "description": "Liveness check endpoint. Returns whether the service is alive."
+                    },
+                    "response": []
+                }
+            ],
+            "description": "Health check endpoints for monitoring and diagnostics"
+        }
+    ],
+    "event": [
+        {
+            "listen": "prerequest",
+            "script": {
+                "type": "text/javascript",
+                "exec": [
+                    "// Auto-refresh token if expired",
+                    "const token = pm.collectionVariables.get(\"accessToken\");",
+                    "const tokenExpiry = pm.collectionVariables.get(\"tokenExpiry\");",
+                    "",
+                    "if (!token || !tokenExpiry || Date.now() > tokenExpiry) {",
+                    "    console.log(\"Token expired or missing - please login again\");",
+                    "}"
+                ]
+            }
+        }
+    ]
+}

@@ -1,0 +1,714 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>SimpleComplianceDemo.Api</name>
+    </assembly>
+    <members>
+        <member name="T:SimpleComplianceDemo.Api.Controllers.ApprovalsController">
+            <summary>
+            Manages approval operations for entities pending manager review
+            </summary>
+            <remarks>
+            This controller handles all approval-related operations in the compliance workflow.
+            Managers use these endpoints to review, approve, or reject entities that require manual approval.
+            
+            Entities require approval when:
+            - Verification fails
+            - Transaction value exceeds tenant-specific threshold
+            
+            All operations are tenant-scoped via TenantMiddleware.
+            </remarks>
+        </member>
+        <member name="M:SimpleComplianceDemo.Api.Controllers.ApprovalsController.#ctor(MediatR.IMediator,Microsoft.Extensions.Logging.ILogger{SimpleComplianceDemo.Api.Controllers.ApprovalsController})">
+            <summary>
+            Initializes a new instance of the ApprovalsController
+            </summary>
+            <param name="mediator">MediatR instance for CQRS</param>
+            <param name="logger">Logger instance</param>
+        </member>
+        <member name="M:SimpleComplianceDemo.Api.Controllers.ApprovalsController.GetPendingApprovals(System.Int32,System.Int32)">
+            <summary>
+            Retrieves a paginated list of pending approvals
+            </summary>
+            <param name="pageNumber">Page number (default: 1)</param>
+            <param name="pageSize">Page size (default: 20, max: 100)</param>
+            <returns>Paginated list of pending approvals</returns>
+            <response code="200">Returns the paginated list of pending approvals</response>
+            <response code="400">Bad Request - Invalid pagination parameters</response>
+            <response code="401">Unauthorized - Missing or invalid authentication token</response>
+            <response code="403">Forbidden - Requires Manager role</response>
+            <response code="500">Internal Server Error - An unexpected error occurred</response>
+            <remarks>
+            Sample request:
+            
+                GET /api/v1/approvals?pageNumber=1&amp;pageSize=20
+            
+            Returns entities in PendingApproval status that require manager review.
+            Results are automatically filtered by the current tenant context.
+            Managers can only see approvals for entities in their tenant.
+            
+            Results are ordered by creation date (newest first).
+            
+            Validates: Requirements 7.1
+            </remarks>
+        </member>
+        <member name="M:SimpleComplianceDemo.Api.Controllers.ApprovalsController.ApproveEntity(System.Guid,SimpleComplianceDemo.Api.Controllers.ApproveEntityRequest)">
+            <summary>
+            Approves an entity in PendingApproval status
+            </summary>
+            <param name="id">The unique identifier of the entity to approve</param>
+            <param name="command">Approval request with optional comments</param>
+            <returns>The approval record</returns>
+            <response code="200">Entity approved successfully</response>
+            <response code="400">Bad Request - Entity is not in PendingApproval status</response>
+            <response code="401">Unauthorized - Missing or invalid authentication token</response>
+            <response code="403">Forbidden - Requires Manager role</response>
+            <response code="404">Not Found - Entity with the specified ID does not exist</response>
+            <response code="500">Internal Server Error - An unexpected error occurred</response>
+            <remarks>
+            Sample request:
+            
+                POST /api/v1/approvals/3fa85f64-5717-4562-b3fc-2c963f66afa6/approve
+                {
+                  "comments": "All documentation verified and complete"
+                }
+            
+            Approves an entity that is pending manager review.
+            Only entities in PendingApproval status can be approved.
+            
+            After approval:
+            - Entity status changes to Approved
+            - Approval record is created with IsApproved=true
+            - Entity can then be activated by an agent
+            
+            Comments are optional but recommended for audit purposes.
+            
+            Validates: Requirements 7.2
+            </remarks>
+        </member>
+        <member name="M:SimpleComplianceDemo.Api.Controllers.ApprovalsController.RejectEntity(System.Guid,SimpleComplianceDemo.Api.Controllers.RejectEntityRequest)">
+            <summary>
+            Rejects an entity in PendingApproval status
+            </summary>
+            <param name="id">The unique identifier of the entity to reject</param>
+            <param name="command">Rejection request with required comments</param>
+            <returns>The approval record</returns>
+            <response code="200">Entity rejected successfully</response>
+            <response code="400">Bad Request - Entity is not in PendingApproval status or comments missing</response>
+            <response code="401">Unauthorized - Missing or invalid authentication token</response>
+            <response code="403">Forbidden - Requires Manager role</response>
+            <response code="404">Not Found - Entity with the specified ID does not exist</response>
+            <response code="500">Internal Server Error - An unexpected error occurred</response>
+            <remarks>
+            Sample request:
+            
+                POST /api/v1/approvals/3fa85f64-5717-4562-b3fc-2c963f66afa6/reject
+                {
+                  "comments": "Missing required documentation"
+                }
+            
+            Rejects an entity that is pending manager review.
+            Only entities in PendingApproval status can be rejected.
+            
+            After rejection:
+            - Entity status changes to Rejected
+            - Approval record is created with IsApproved=false
+            - Agent receives feedback via comments
+            
+            Comments are REQUIRED to provide feedback to the agent explaining the rejection reason.
+            
+            Validates: Requirements 7.3
+            </remarks>
+        </member>
+        <member name="T:SimpleComplianceDemo.Api.Controllers.ApproveEntityRequest">
+            <summary>
+            Request model for approving an entity
+            </summary>
+        </member>
+        <member name="P:SimpleComplianceDemo.Api.Controllers.ApproveEntityRequest.Comments">
+            <summary>
+            Optional comments explaining the approval decision
+            </summary>
+            <example>All documentation verified and complete</example>
+        </member>
+        <member name="T:SimpleComplianceDemo.Api.Controllers.RejectEntityRequest">
+            <summary>
+            Request model for rejecting an entity
+            </summary>
+        </member>
+        <member name="P:SimpleComplianceDemo.Api.Controllers.RejectEntityRequest.Comments">
+            <summary>
+            Comments explaining the rejection reason (REQUIRED)
+            </summary>
+            <example>Missing required documentation</example>
+        </member>
+        <member name="T:SimpleComplianceDemo.Api.Controllers.AuthController">
+            <summary>
+            Manages user authentication and session management
+            </summary>
+            <remarks>
+            This controller handles authentication operations including login and logout.
+            
+            Authentication uses JWT tokens with 15-minute expiration.
+            Tokens include TenantId and Role claims for authorization.
+            
+            All operations are tenant-scoped via TenantMiddleware.
+            </remarks>
+        </member>
+        <member name="M:SimpleComplianceDemo.Api.Controllers.AuthController.#ctor(MediatR.IMediator,Microsoft.Extensions.Logging.ILogger{SimpleComplianceDemo.Api.Controllers.AuthController})">
+            <summary>
+            Initializes a new instance of the AuthController
+            </summary>
+            <param name="mediator">MediatR instance for CQRS</param>
+            <param name="logger">Logger instance</param>
+        </member>
+        <member name="M:SimpleComplianceDemo.Api.Controllers.AuthController.Login(SimpleComplianceDemo.Api.Controllers.LoginRequest)">
+            <summary>
+            Authenticates a user and returns a JWT access token
+            </summary>
+            <param name="request">Login credentials (email and password)</param>
+            <returns>Authentication response with access token</returns>
+            <response code="200">Authentication successful - Returns access token</response>
+            <response code="400">Bad Request - Invalid request format</response>
+            <response code="401">Unauthorized - Invalid credentials or account locked</response>
+            <response code="500">Internal Server Error - An unexpected error occurred</response>
+            <remarks>
+            Sample request:
+            
+                POST /api/v1/auth/login
+                {
+                  "email": "agent@example.com",
+                  "password": "Agent123!"
+                }
+            
+            Sample response:
+            
+                {
+                  "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+                  "expiresIn": 900,
+                  "tokenType": "Bearer",
+                  "userId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+                  "email": "agent@example.com",
+                  "role": "Agent",
+                  "tenantId": "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+                }
+            
+            Authentication process:
+            1. Validates email and password against database
+            2. Checks if account is locked (after 5 failed attempts)
+            3. Generates JWT token with 15-minute expiration
+            4. Includes TenantId and Role in token claims
+            5. Resets failed login attempts on success
+            
+            Security features:
+            - Passwords hashed with PBKDF2 (100,000 iterations)
+            - Account lockout after 5 failed attempts (15 minutes)
+            - JWT tokens expire after 15 minutes
+            
+            Validates: Requirements 9.1, 9.2, 9.3, 9.4, 9.5
+            </remarks>
+        </member>
+        <member name="M:SimpleComplianceDemo.Api.Controllers.AuthController.Logout">
+            <summary>
+            Logs out the current user
+            </summary>
+            <returns>Success response</returns>
+            <response code="200">Logout successful</response>
+            <response code="401">Unauthorized - Missing or invalid authentication token</response>
+            <response code="500">Internal Server Error - An unexpected error occurred</response>
+            <remarks>
+            Sample request:
+            
+                POST /api/v1/auth/logout
+            
+            Sample response:
+            
+                {
+                  "message": "Logout successful"
+                }
+            
+            Logout process:
+            1. Invalidates the current JWT token (if token blacklist is implemented)
+            2. Client should discard the token from storage
+            
+            Note: Since we're using stateless JWT tokens without refresh tokens,
+            logout is primarily a client-side operation. The client should:
+            - Remove the token from localStorage/sessionStorage
+            - Clear any cached user data
+            - Redirect to login page
+            
+            Validates: Requirements 9.1
+            </remarks>
+        </member>
+        <member name="T:SimpleComplianceDemo.Api.Controllers.LoginRequest">
+            <summary>
+            Request model for user login
+            </summary>
+        </member>
+        <member name="P:SimpleComplianceDemo.Api.Controllers.LoginRequest.Email">
+            <summary>
+            User's email address
+            </summary>
+            <example>agent@example.com</example>
+        </member>
+        <member name="P:SimpleComplianceDemo.Api.Controllers.LoginRequest.Password">
+            <summary>
+            User's password
+            </summary>
+            <example>Agent123!</example>
+        </member>
+        <member name="T:SimpleComplianceDemo.Api.Controllers.LoginResponse">
+            <summary>
+            Response model for successful login
+            </summary>
+        </member>
+        <member name="P:SimpleComplianceDemo.Api.Controllers.LoginResponse.AccessToken">
+            <summary>
+            JWT access token
+            </summary>
+            <example>eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...</example>
+        </member>
+        <member name="P:SimpleComplianceDemo.Api.Controllers.LoginResponse.ExpiresIn">
+            <summary>
+            Token expiration time in seconds (900 = 15 minutes)
+            </summary>
+            <example>900</example>
+        </member>
+        <member name="P:SimpleComplianceDemo.Api.Controllers.LoginResponse.TokenType">
+            <summary>
+            Token type (always "Bearer")
+            </summary>
+            <example>Bearer</example>
+        </member>
+        <member name="P:SimpleComplianceDemo.Api.Controllers.LoginResponse.UserId">
+            <summary>
+            User's unique identifier
+            </summary>
+            <example>3fa85f64-5717-4562-b3fc-2c963f66afa6</example>
+        </member>
+        <member name="P:SimpleComplianceDemo.Api.Controllers.LoginResponse.Email">
+            <summary>
+            User's email address
+            </summary>
+            <example>agent@example.com</example>
+        </member>
+        <member name="P:SimpleComplianceDemo.Api.Controllers.LoginResponse.Role">
+            <summary>
+            User's role (Agent or Manager)
+            </summary>
+            <example>Agent</example>
+        </member>
+        <member name="P:SimpleComplianceDemo.Api.Controllers.LoginResponse.TenantId">
+            <summary>
+            User's tenant identifier
+            </summary>
+            <example>3fa85f64-5717-4562-b3fc-2c963f66afa6</example>
+        </member>
+        <member name="T:SimpleComplianceDemo.Api.Controllers.LogoutResponse">
+            <summary>
+            Response model for logout
+            </summary>
+        </member>
+        <member name="P:SimpleComplianceDemo.Api.Controllers.LogoutResponse.Message">
+            <summary>
+            Success message
+            </summary>
+            <example>Logout successful</example>
+        </member>
+        <member name="T:SimpleComplianceDemo.Api.Controllers.EntitiesController">
+            <summary>
+            Manages entity operations including creation, retrieval, verification, and activation
+            </summary>
+            <remarks>
+            This controller handles all entity-related operations in the compliance workflow.
+            Entities represent customers (RICA/FICA) or travelers (Travel) depending on tenant type.
+            
+            All operations are tenant-scoped via TenantMiddleware.
+            </remarks>
+        </member>
+        <member name="M:SimpleComplianceDemo.Api.Controllers.EntitiesController.#ctor(MediatR.IMediator,Microsoft.Extensions.Logging.ILogger{SimpleComplianceDemo.Api.Controllers.EntitiesController})">
+            <summary>
+            Initializes a new instance of the EntitiesController
+            </summary>
+            <param name="mediator">MediatR instance for CQRS</param>
+            <param name="logger">Logger instance</param>
+        </member>
+        <member name="M:SimpleComplianceDemo.Api.Controllers.EntitiesController.CreateEntity(SimpleComplianceDemo.Application.Commands.CreateEntityCommand)">
+            <summary>
+            Creates a new entity in Draft status
+            </summary>
+            <param name="command">Entity creation request</param>
+            <returns>The created entity</returns>
+            <response code="201">Entity created successfully</response>
+            <response code="400">Bad Request - Validation failed</response>
+            <response code="401">Unauthorized - Missing or invalid authentication token</response>
+            <response code="403">Forbidden - Requires Agent role</response>
+            <response code="500">Internal Server Error - An unexpected error occurred</response>
+            <remarks>
+            Sample request:
+            
+                POST /api/v1/entities
+                {
+                  "name": "John Doe",
+                  "identificationNumber": "8001015009087",
+                  "email": "john.doe@example.com",
+                  "phoneNumber": "+27821234567",
+                  "transactionValue": 7500.00
+                }
+            
+            The entity is created in Draft status and must go through verification
+            before it can be activated.
+            
+            Validates: Requirements 4.1, 4.2, 4.3
+            </remarks>
+        </member>
+        <member name="M:SimpleComplianceDemo.Api.Controllers.EntitiesController.GetEntityById(System.Guid)">
+            <summary>
+            Retrieves an entity by its unique identifier
+            </summary>
+            <param name="id">The unique identifier of the entity</param>
+            <returns>The entity details</returns>
+            <response code="200">Returns the entity details</response>
+            <response code="401">Unauthorized - Missing or invalid authentication token</response>
+            <response code="403">Forbidden - User does not have permission to access this entity</response>
+            <response code="404">Not Found - Entity with the specified ID does not exist</response>
+            <response code="500">Internal Server Error - An unexpected error occurred</response>
+            <remarks>
+            Sample request:
+            
+                GET /api/v1/entities/3fa85f64-5717-4562-b3fc-2c963f66afa6
+            
+            The entity is automatically filtered by the current tenant context.
+            Users can only retrieve entities belonging to their tenant.
+            
+            Validates: Requirements 4.3
+            </remarks>
+        </member>
+        <member name="M:SimpleComplianceDemo.Api.Controllers.EntitiesController.GetEntities(System.String,System.Int32,System.Int32)">
+            <summary>
+            Retrieves a paginated list of entities
+            </summary>
+            <param name="status">Optional status filter (Draft, Verified, PendingApproval, Approved, Rejected, Active)</param>
+            <param name="pageNumber">Page number (default: 1)</param>
+            <param name="pageSize">Page size (default: 20, max: 100)</param>
+            <returns>Paginated list of entities</returns>
+            <response code="200">Returns the paginated list of entities</response>
+            <response code="400">Bad Request - Invalid pagination parameters</response>
+            <response code="401">Unauthorized - Missing or invalid authentication token</response>
+            <response code="403">Forbidden - User does not have permission to access entities</response>
+            <response code="500">Internal Server Error - An unexpected error occurred</response>
+            <remarks>
+            Sample request:
+            
+                GET /api/v1/entities?status=Verified&amp;pageNumber=1&amp;pageSize=20
+            
+            Returns entities filtered by the current tenant context.
+            Users can only retrieve entities belonging to their tenant.
+            
+            Validates: Requirements 4.3, 12.4
+            </remarks>
+        </member>
+        <member name="M:SimpleComplianceDemo.Api.Controllers.EntitiesController.TriggerVerification(System.Guid)">
+            <summary>
+            Triggers verification for an entity
+            </summary>
+            <param name="id">The unique identifier of the entity to verify</param>
+            <returns>Verification result</returns>
+            <response code="200">Verification completed successfully</response>
+            <response code="400">Bad Request - Entity is not in Draft status</response>
+            <response code="401">Unauthorized - Missing or invalid authentication token</response>
+            <response code="403">Forbidden - Requires Agent role</response>
+            <response code="404">Not Found - Entity with the specified ID does not exist</response>
+            <response code="500">Internal Server Error - An unexpected error occurred</response>
+            <remarks>
+            Sample request:
+            
+                POST /api/v1/entities/3fa85f64-5717-4562-b3fc-2c963f66afa6/verify
+            
+            Triggers mock verification for the entity. The verification logic depends on tenant type:
+            - RICA/FICA: Validates South African ID number format
+            - Travel: Validates passport format
+            
+            On success, entity status changes to Verified.
+            On failure, entity status changes to PendingApproval for manager review.
+            
+            Validates: Requirements 5.1, 5.2, 5.3, 5.4, 5.5
+            </remarks>
+        </member>
+        <member name="M:SimpleComplianceDemo.Api.Controllers.EntitiesController.ActivateEntity(System.Guid)">
+            <summary>
+            Activates an approved entity
+            </summary>
+            <param name="id">The unique identifier of the entity to activate</param>
+            <returns>The activated entity</returns>
+            <response code="200">Entity activated successfully</response>
+            <response code="400">Bad Request - Entity is not in Approved status</response>
+            <response code="401">Unauthorized - Missing or invalid authentication token</response>
+            <response code="403">Forbidden - Requires Agent role</response>
+            <response code="404">Not Found - Entity with the specified ID does not exist</response>
+            <response code="500">Internal Server Error - An unexpected error occurred</response>
+            <remarks>
+            Sample request:
+            
+                POST /api/v1/entities/3fa85f64-5717-4562-b3fc-2c963f66afa6/activate
+            
+            Activates an entity that has been approved by a manager.
+            Only entities in Approved status can be activated.
+            
+            After activation, the entity status changes to Active and services can be delivered.
+            
+            Validates: Requirements 8.1, 8.2, 8.3
+            </remarks>
+        </member>
+        <member name="T:SimpleComplianceDemo.Api.Controllers.HealthController">
+            <summary>
+            Health check endpoints for monitoring and diagnostics
+            </summary>
+            <remarks>
+            This controller provides health check endpoints for monitoring the service status.
+            These endpoints are used by orchestrators (Kubernetes, Docker) and monitoring systems
+            to determine if the service is healthy, ready to accept traffic, and alive.
+            
+            All endpoints are anonymous (no authentication required) for monitoring purposes.
+            </remarks>
+        </member>
+        <member name="M:SimpleComplianceDemo.Api.Controllers.HealthController.#ctor(Microsoft.Extensions.Logging.ILogger{SimpleComplianceDemo.Api.Controllers.HealthController})">
+            <summary>
+            Initializes a new instance of the HealthController
+            </summary>
+            <param name="logger">Logger instance</param>
+        </member>
+        <member name="M:SimpleComplianceDemo.Api.Controllers.HealthController.GetHealth">
+            <summary>
+            Basic health check
+            </summary>
+            <returns>Health status</returns>
+            <response code="200">Service is healthy</response>
+            <response code="503">Service is unhealthy</response>
+            <remarks>
+            Sample request:
+            
+                GET /api/v1/health
+            
+            Sample response:
+            
+                {
+                  "status": "Healthy",
+                  "timestamp": "2025-01-15T10:30:00Z"
+                }
+            
+            This endpoint performs a basic health check to verify the service is running.
+            It does not check external dependencies (database, external services).
+            
+            Use this endpoint for:
+            - Basic service availability monitoring
+            - Load balancer health checks
+            - Simple uptime monitoring
+            </remarks>
+        </member>
+        <member name="M:SimpleComplianceDemo.Api.Controllers.HealthController.GetReadiness">
+            <summary>
+            Readiness check
+            </summary>
+            <returns>Readiness status</returns>
+            <response code="200">Service is ready</response>
+            <response code="503">Service is not ready</response>
+            <remarks>
+            Sample request:
+            
+                GET /api/v1/health/ready
+            
+            Sample response:
+            
+                {
+                  "status": "Ready",
+                  "timestamp": "2025-01-15T10:30:00Z",
+                  "checks": {
+                    "database": "Connected",
+                    "dependencies": "Available"
+                  }
+                }
+            
+            This endpoint checks if the service is ready to accept requests.
+            It verifies that all external dependencies (database, external services) are available.
+            
+            Use this endpoint for:
+            - Kubernetes readiness probes
+            - Load balancer traffic routing decisions
+            - Deployment validation
+            
+            The service should not receive traffic until this endpoint returns 200 OK.
+            </remarks>
+        </member>
+        <member name="M:SimpleComplianceDemo.Api.Controllers.HealthController.GetLiveness">
+            <summary>
+            Liveness check
+            </summary>
+            <returns>Liveness status</returns>
+            <response code="200">Service is alive</response>
+            <remarks>
+            Sample request:
+            
+                GET /api/v1/health/live
+            
+            Sample response:
+            
+                {
+                  "status": "Alive",
+                  "timestamp": "2025-01-15T10:30:00Z"
+                }
+            
+            This endpoint checks if the service is alive and not deadlocked.
+            It performs a minimal check to verify the service can respond to requests.
+            
+            Use this endpoint for:
+            - Kubernetes liveness probes
+            - Detecting deadlocks or hung processes
+            - Triggering service restarts when unhealthy
+            
+            If this endpoint fails to respond, the orchestrator should restart the service.
+            </remarks>
+        </member>
+        <member name="T:SimpleComplianceDemo.Api.Examples.ApprovalDtoExample">
+            <summary>
+            Provides example data for ApprovalDto
+            </summary>
+        </member>
+        <member name="T:SimpleComplianceDemo.Api.Examples.ApproveEntityRequestExample">
+            <summary>
+            Provides example data for ApproveEntityRequest
+            </summary>
+        </member>
+        <member name="T:SimpleComplianceDemo.Api.Examples.CreateEntityRequestExample">
+            <summary>
+            Provides example data for CreateEntityCommand
+            </summary>
+        </member>
+        <member name="T:SimpleComplianceDemo.Api.Examples.EntityDtoExample">
+            <summary>
+            Provides example data for EntityDto
+            </summary>
+        </member>
+        <member name="T:SimpleComplianceDemo.Api.Examples.LoginRequestExample">
+            <summary>
+            Provides example data for LoginRequest
+            </summary>
+        </member>
+        <member name="T:SimpleComplianceDemo.Api.Examples.LoginResponseExample">
+            <summary>
+            Provides example data for LoginResponse
+            </summary>
+        </member>
+        <member name="T:SimpleComplianceDemo.Api.Examples.LogoutResponseExample">
+            <summary>
+            Provides example data for LogoutResponse
+            </summary>
+        </member>
+        <member name="T:SimpleComplianceDemo.Api.Examples.PagedResultApprovalDtoExample">
+            <summary>
+            Provides example data for PagedResult&lt;ApprovalDto&gt;
+            </summary>
+        </member>
+        <member name="T:SimpleComplianceDemo.Api.Examples.PagedResultEntityDtoExample">
+            <summary>
+            Provides example data for PagedResult&lt;EntityDto&gt;
+            </summary>
+        </member>
+        <member name="T:SimpleComplianceDemo.Api.Examples.RejectEntityRequestExample">
+            <summary>
+            Provides example data for RejectEntityRequest
+            </summary>
+        </member>
+        <member name="T:SimpleComplianceDemo.Api.Middleware.GlobalExceptionMiddleware">
+            <summary>
+            Global exception handling middleware that converts exceptions to RFC 7807 Problem Details responses
+            </summary>
+            <remarks>
+            This middleware catches all unhandled exceptions and converts them to standardized error responses.
+            
+            Exception Mapping:
+            - ValidationException → 400 Bad Request
+            - UnauthorizedException → 401 Unauthorized
+            - ForbiddenException → 403 Forbidden
+            - NotFoundException → 404 Not Found
+            - All other exceptions → 500 Internal Server Error
+            
+            All responses follow RFC 7807 Problem Details format.
+            
+            Validates: Requirements 12.3
+            </remarks>
+        </member>
+        <member name="M:SimpleComplianceDemo.Api.Middleware.GlobalExceptionMiddleware.#ctor(Microsoft.AspNetCore.Http.RequestDelegate,Microsoft.Extensions.Logging.ILogger{SimpleComplianceDemo.Api.Middleware.GlobalExceptionMiddleware},Microsoft.Extensions.Hosting.IHostEnvironment)">
+            <summary>
+            Initializes a new instance of the GlobalExceptionMiddleware class
+            </summary>
+            <param name="next">The next middleware in the pipeline</param>
+            <param name="logger">Logger instance</param>
+            <param name="environment">Host environment information</param>
+        </member>
+        <member name="M:SimpleComplianceDemo.Api.Middleware.GlobalExceptionMiddleware.InvokeAsync(Microsoft.AspNetCore.Http.HttpContext)">
+            <summary>
+            Invokes the middleware
+            </summary>
+            <param name="context">The HTTP context</param>
+        </member>
+        <member name="M:SimpleComplianceDemo.Api.Middleware.GlobalExceptionMiddleware.HandleExceptionAsync(Microsoft.AspNetCore.Http.HttpContext,System.Exception)">
+            <summary>
+            Handles exceptions and converts them to RFC 7807 Problem Details responses
+            </summary>
+            <param name="context">The HTTP context</param>
+            <param name="exception">The exception to handle</param>
+        </member>
+        <member name="M:SimpleComplianceDemo.Api.Middleware.GlobalExceptionMiddleware.CreateProblemDetails(Microsoft.AspNetCore.Http.HttpContext,System.Exception)">
+            <summary>
+            Creates a ProblemDetails object based on the exception type
+            </summary>
+            <param name="context">The HTTP context</param>
+            <param name="exception">The exception</param>
+            <returns>A ProblemDetails object</returns>
+        </member>
+        <member name="T:SimpleComplianceDemo.Api.Middleware.TenantMiddleware">
+            <summary>
+            Middleware for resolving and validating tenant context from incoming requests
+            </summary>
+            <remarks>
+            This middleware extracts the tenant identifier from the subdomain or header,
+            loads the tenant from the database, validates it is active, and stores the
+            tenant context in HttpContext.Items for downstream use.
+            
+            Tenant resolution order:
+            1. Subdomain (first part of host before first dot)
+            2. X-Tenant-Subdomain header
+            
+            If tenant is not found or inactive, returns 404 Not Found.
+            </remarks>
+        </member>
+        <member name="M:SimpleComplianceDemo.Api.Middleware.TenantMiddleware.#ctor(Microsoft.AspNetCore.Http.RequestDelegate,Microsoft.Extensions.Logging.ILogger{SimpleComplianceDemo.Api.Middleware.TenantMiddleware})">
+            <summary>
+            Initializes a new instance of the TenantMiddleware
+            </summary>
+            <param name="next">The next middleware in the pipeline</param>
+            <param name="logger">Logger instance for structured logging</param>
+        </member>
+        <member name="M:SimpleComplianceDemo.Api.Middleware.TenantMiddleware.InvokeAsync(Microsoft.AspNetCore.Http.HttpContext,SimpleComplianceDemo.Application.Interfaces.ITenantRepository)">
+            <summary>
+            Invokes the middleware to resolve and validate tenant context
+            </summary>
+            <param name="context">The HTTP context for the current request</param>
+            <param name="tenantRepository">Repository for tenant data access</param>
+            <returns>A task representing the asynchronous operation</returns>
+        </member>
+        <member name="M:SimpleComplianceDemo.Api.Middleware.TenantMiddleware.ExtractTenantIdentifier(Microsoft.AspNetCore.Http.HttpContext)">
+            <summary>
+            Extracts the tenant identifier from the request
+            </summary>
+            <param name="context">The HTTP context</param>
+            <returns>The tenant identifier (subdomain), or null if not found</returns>
+            <remarks>
+            Extraction order:
+            1. Subdomain from host (e.g., "telecom" from "telecom.example.com")
+            2. X-Tenant-Subdomain header
+            </remarks>
+        </member>
+    </members>
+</doc>

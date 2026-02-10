@@ -1,0 +1,34 @@
+meta {
+  name: Health
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/{{apiVersion}}/health
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.status: eq Healthy
+}
+
+docs {
+  Basic health check endpoint.
+  
+  Returns the health status of the service.
+  
+  **Returns:**
+  - 200 OK: Service is healthy
+  - 503 Service Unavailable: Service is unhealthy
+  
+  **Response:**
+  ```json
+  {
+    "status": "Healthy",
+    "timestamp": "2025-02-09T12:00:00Z"
+  }
+  ```
+}

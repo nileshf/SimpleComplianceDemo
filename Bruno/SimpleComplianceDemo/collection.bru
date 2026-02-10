@@ -1,0 +1,49 @@
+meta {
+  name: Simple Compliance Demo API
+  type: collection
+}
+
+headers {
+  Content-Type: application/json
+  Accept: application/json
+}
+
+auth {
+  mode: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+script:pre-request {
+  // Auto-refresh token if expired
+  const tokenExpiry = bru.getEnvVar("tokenExpiry");
+  if (!tokenExpiry || Date.now() > parseInt(tokenExpiry)) {
+    // Token expired or missing - user needs to login
+    console.log("Token expired or missing. Please run Authentication/Login first.");
+  }
+}
+
+docs {
+  # Simple Compliance Demo API
+  
+  Multi-tenant compliance platform demonstrating configuration-driven architecture.
+  
+  ## Features
+  - Multi-tenant isolation (RICA, FICA, Travel)
+  - JWT authentication
+  - Role-based authorization (Agent, Manager)
+  - Entity lifecycle management
+  - Approval workflows
+  
+  ## Getting Started
+  1. Select environment (Development, Staging, or Production)
+  2. Run Authentication/Login to get access token
+  3. Explore entity management and approval workflows
+  
+  ## Tenants
+  - **RICA** (Telecom): SIM card registration
+  - **FICA** (Banking): Account opening
+  - **Travel**: Passport verification
+}

@@ -1,0 +1,34 @@
+meta {
+  name: Ready
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/{{apiVersion}}/health/ready
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.status: eq Ready
+}
+
+docs {
+  Readiness check endpoint.
+  
+  Returns whether the service is ready to accept requests.
+  
+  **Returns:**
+  - 200 OK: Service is ready
+  - 503 Service Unavailable: Service is not ready
+  
+  **Response:**
+  ```json
+  {
+    "status": "Ready",
+    "timestamp": "2025-02-09T12:00:00Z"
+  }
+  ```
+}

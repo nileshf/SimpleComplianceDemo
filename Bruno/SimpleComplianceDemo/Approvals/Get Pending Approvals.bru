@@ -1,0 +1,93 @@
+meta {
+  name: Get Pending Approvals
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/{{apiVersion}}/approvals?pageNumber=1&pageSize=10
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+params:query {
+  pageNumber: 1
+  pageSize: 10
+}
+
+assert {
+  res.status: eq 200
+  res.body.items: isArray
+  res.body.pageNumber: isDefined
+  res.body.totalCount: isDefined
+}
+
+script:post-response {
+  if (res.status === 200) {
+    console.log("✅ Pending approvals retrieved successfully!");
+    console.log("Total Count:", res.body.totalCount);
+    console.log("Page:", res.body.pageNumber, "of", res.body.totalPages);
+    console.log("Items on this page:", res.body.items.length);
+    
+    if (res.body.items.length > 0) {
+      console.log("\nFirst approval:");
+      console.log("  Entity ID:", res.body.items[0].entityId);
+      console.log("  Entity Name:", res.body.items[0].entityName);
+      console.log("  Status:", res.body.items[0].entityStatus);
+      console.log("  Transaction Value:", res.body.items[0].transactionValue);
+      
+      // Save first entity ID for approval/rejection
+      bru.setEnvVar("pendingEntityId", res.body.items[0].entityId);
+    }
+  } else if (res.status === 403) {
+    console.error("❌ Access denied! Manager role required.");
+  } else {
+    console.error("❌ Failed to retrieve pending approvals!");
+  }
+}
+
+docs {
+  # Get Pending Approvals
+  
+  Retrieves a paginated list of entities pending manager approval.
+  
+  ## Authentication
+  Requires: **Manager** role
+  
+  ## Query Parameters
+  - **pageNumber** (optional): Page number (default: 1)
+  - **pageSize** (optional): Items per page (default: 10, max: 100)
+  
+  ## Response
+  - **items**: Array of approval objects
+    - **entityId**: Entity unique identifier
+    - **entityName**: Entity name
+    - **entityStatus**: Entity status (PendingApproval)
+    - **identificationNumber**: ID/passport number
+    - **email**: Email address
+    - **transactionValue**: Transaction value
+    - **verificationResult**: Verification result
+    - **createdDate**: Entity creation date
+  - **pageNumber**: Current page number
+  - **pageSize**: Items per page
+  - **totalCount**: Total number of pending approvals
+  - **totalPages**: Total number of pages
+  
+  ## Approval Reasons
+  
+  Entities require approval when:
+  1. **High-value transaction** exceeds tenant threshold
+     - RICA: > R10,000
+     - FICA: > R5,000
+     - Travel: > R15,000
+  2. **Verification failed** - requires manual review
+  
+  ## Notes
+  - Only managers can access this endpoint
+  - Results are automatically filtered by tenant
+  - First entity ID is saved to `pendingEntityId` for approval/rejection
+}

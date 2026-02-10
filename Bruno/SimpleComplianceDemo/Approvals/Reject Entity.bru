@@ -1,0 +1,113 @@
+meta {
+  name: Reject Entity
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/api/{{apiVersion}}/approvals/{{pendingEntityId}}/reject
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "comments": "Rejected due to incomplete documentation. Please provide additional verification documents."
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.id: isDefined
+  res.body.status: eq "Rejected"
+}
+
+script:post-response {
+  if (res.status === 200) {
+    console.log("✅ Entity rejected successfully!");
+    console.log("Entity ID:", res.body.id);
+    console.log("New Status:", res.body.status);
+    console.log("Name:", res.body.name);
+    console.log("\n❌ Entity has been rejected and cannot be activated.");
+  } else if (res.status === 400) {
+    console.error("❌ Rejection failed!");
+    console.error("Reason:", res.body.detail || "Entity must be in PendingApproval status or rejection reason required");
+  } else if (res.status === 403) {
+    console.error("❌ Access denied! Manager role required.");
+  } else if (res.status === 404) {
+    console.error("❌ Entity not found!");
+  } else {
+    console.error("❌ Rejection failed!");
+  }
+}
+
+docs {
+  # Reject Entity
+  
+  Rejects an entity that is pending manager approval.
+  
+  ## Authentication
+  Requires: **Manager** role
+  
+  ## Path Parameters
+  - **pendingEntityId**: Entity unique identifier (GUID)
+  
+  ## Request Body
+  - **comments** (required): Rejection reason/comments
+  
+  ## Prerequisites
+  - Entity must be in **PendingApproval** status
+  - Rejection reason (comments) is **required**
+  
+  ## Status Transition
+  - **PendingApproval** → **Rejected**
+  
+  ## Response
+  - **id**: Entity unique identifier
+  - **status**: New status (Rejected)
+  - All other entity fields
+  
+  ## Workflow
+  1. Manager reviews pending approvals
+  2. Manager rejects entity with required reason
+  3. Entity status changes to Rejected
+  4. Entity cannot be activated (terminal state)
+  
+  ## Approval Record
+  An approval record is created with:
+  - Entity ID
+  - Manager ID (from JWT token)
+  - Approval decision (false)
+  - Comments (rejection reason)
+  - Decision date
+  
+  ## Rejection Reasons (Examples)
+  - Incomplete documentation
+  - Failed identity verification
+  - Suspicious activity detected
+  - Duplicate registration
+  - Invalid information provided
+  - Does not meet compliance requirements
+  
+  ## Error Responses
+  
+  ### 400 Bad Request
+  - Entity is not in PendingApproval status
+  - Rejection reason (comments) not provided
+  
+  ### 403 Forbidden
+  User does not have Manager role
+  
+  ### 404 Not Found
+  Entity does not exist or belongs to different tenant
+  
+  ## Notes
+  - Entity ID is read from environment variable `pendingEntityId`
+  - Set by running "Get Pending Approvals" first
+  - Comments are **required** for rejection (audit trail)
+  - Rejected entities cannot be reactivated (demo limitation)
+}

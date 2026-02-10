@@ -1,0 +1,35 @@
+vars {
+  baseUrl: http://localhost:5108
+  apiVersion: v1
+  tenantSubdomain: rica
+}
+
+vars:secret [
+  accessToken,
+  tokenExpiry
+]
+
+docs {
+  # Development Environment
+  
+  Local development environment for Simple Compliance Demo.
+  
+  ## Configuration
+  - **Base URL**: http://localhost:5108
+  - **API Version**: v1
+  - **Default Tenant**: RICA (Telecom)
+  
+  ## Credentials
+  
+  ### RICA Tenant
+  - Agent: agent@rica.demo / Agent123!
+  - Manager: manager@rica.demo / Manager123!
+  
+  ### FICA Tenant
+  - Agent: agent@fica.demo / Agent123!
+  - Manager: manager@fica.demo / Manager123!
+  
+  ### Travel Tenant
+  - Agent: agent@travel.demo / Agent123!
+  - Manager: manager@travel.demo / Manager123!
+}

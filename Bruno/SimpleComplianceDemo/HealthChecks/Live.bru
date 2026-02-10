@@ -1,0 +1,33 @@
+meta {
+  name: Live
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/{{apiVersion}}/health/live
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.status: eq Alive
+}
+
+docs {
+  Liveness check endpoint.
+  
+  Returns whether the service is alive.
+  
+  **Returns:**
+  - 200 OK: Service is alive
+  
+  **Response:**
+  ```json
+  {
+    "status": "Alive",
+    "timestamp": "2025-02-09T12:00:00Z"
+  }
+  ```
+}

@@ -1,0 +1,16 @@
+C:\Projects\Demo\SimpleComplianceDemo\SimpleComplianceDemo.Application\bin\Debug\net9.0\SimpleComplianceDemo.Application.deps.json
+C:\Projects\Demo\SimpleComplianceDemo\SimpleComplianceDemo.Application\bin\Debug\net9.0\SimpleComplianceDemo.Application.dll
+C:\Projects\Demo\SimpleComplianceDemo\SimpleComplianceDemo.Application\bin\Debug\net9.0\SimpleComplianceDemo.Application.pdb
+C:\Projects\Demo\SimpleComplianceDemo\SimpleComplianceDemo.Application\bin\Debug\net9.0\SimpleComplianceDemo.Domain.dll
+C:\Projects\Demo\SimpleComplianceDemo\SimpleComplianceDemo.Application\bin\Debug\net9.0\SimpleComplianceDemo.Domain.pdb
+C:\Projects\Demo\SimpleComplianceDemo\SimpleComplianceDemo.Application\obj\Debug\net9.0\SimpleComplianceDemo.Application.csproj.AssemblyReference.cache
+C:\Projects\Demo\SimpleComplianceDemo\SimpleComplianceDemo.Application\obj\Debug\net9.0\SimpleComplianceDemo.Application.GeneratedMSBuildEditorConfig.editorconfig
+C:\Projects\Demo\SimpleComplianceDemo\SimpleComplianceDemo.Application\obj\Debug\net9.0\SimpleComplianceDemo.Application.AssemblyInfoInputs.cache
+C:\Projects\Demo\SimpleComplianceDemo\SimpleComplianceDemo.Application\obj\Debug\net9.0\SimpleComplianceDemo.Application.AssemblyInfo.cs
+C:\Projects\Demo\SimpleComplianceDemo\SimpleComplianceDemo.Application\obj\Debug\net9.0\SimpleComplianceDemo.Application.csproj.CoreCompileInputs.cache
+C:\Projects\Demo\SimpleComplianceDemo\SimpleComplianceDemo.Application\obj\Debug\net9.0\SimpleComplianceDemo.Application.sourcelink.json
+C:\Projects\Demo\SimpleComplianceDemo\SimpleComplianceDemo.Application\obj\Debug\net9.0\SimpleCo.C30B9C34.Up2Date
+C:\Projects\Demo\SimpleComplianceDemo\SimpleComplianceDemo.Application\obj\Debug\net9.0\SimpleComplianceDemo.Application.dll
+C:\Projects\Demo\SimpleComplianceDemo\SimpleComplianceDemo.Application\obj\Debug\net9.0\refint\SimpleComplianceDemo.Application.dll
+C:\Projects\Demo\SimpleComplianceDemo\SimpleComplianceDemo.Application\obj\Debug\net9.0\SimpleComplianceDemo.Application.pdb
+C:\Projects\Demo\SimpleComplianceDemo\SimpleComplianceDemo.Application\obj\Debug\net9.0\ref\SimpleComplianceDemo.Application.dll

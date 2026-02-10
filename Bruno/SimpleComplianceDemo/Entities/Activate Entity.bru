@@ -1,0 +1,94 @@
+meta {
+  name: Activate Entity
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/api/{{apiVersion}}/entities/{{entityId}}/activate
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.id: isDefined
+  res.body.status: eq "Active"
+}
+
+script:post-response {
+  if (res.status === 200) {
+    console.log("✅ Entity activated successfully!");
+    console.log("Entity ID:", res.body.id);
+    console.log("Status:", res.body.status);
+    console.log("Name:", res.body.name);
+  } else if (res.status === 400) {
+    console.error("❌ Entity cannot be activated!");
+    console.error("Reason:", res.body.detail || "Entity must be in Approved status");
+  } else if (res.status === 404) {
+    console.error("❌ Entity not found!");
+  } else {
+    console.error("❌ Activation failed!");
+  }
+}
+
+docs {
+  # Activate Entity
+  
+  Activates an entity that has been approved.
+  
+  ## Authentication
+  Requires: **Agent** role
+  
+  ## Path Parameters
+  - **entityId**: Entity unique identifier (GUID)
+  
+  ## Prerequisites
+  Entity must be in **Approved** status:
+  - For low-value transactions: Verified → Activate
+  - For high-value transactions: Verified → PendingApproval → Approved → Activate
+  
+  ## Status Transition
+  - **Approved** → **Active**
+  
+  ## Response
+  - **id**: Entity unique identifier
+  - **status**: New status (Active)
+  - All other entity fields
+  
+  ## Workflow Examples
+  
+  ### Low-Value Transaction (Direct Activation)
+  1. Create Entity → Draft
+  2. Trigger Verification → Verified
+  3. Activate Entity → Active ✅
+  
+  ### High-Value Transaction (Requires Approval)
+  1. Create Entity → Draft
+  2. Trigger Verification → PendingApproval
+  3. Manager Approves → Approved
+  4. Activate Entity → Active ✅
+  
+  ### Failed Verification (Requires Approval)
+  1. Create Entity → Draft
+  2. Trigger Verification → PendingApproval (failed)
+  3. Manager Approves → Approved
+  4. Activate Entity → Active ✅
+  
+  ## Error Responses
+  
+  ### 400 Bad Request
+  Entity is not in Approved status
+  
+  ### 404 Not Found
+  Entity does not exist or belongs to different tenant
+  
+  ## Notes
+  - Entity ID is read from environment variable `entityId`
+  - Entity must be in Approved status
+  - Once activated, entity cannot be deactivated (demo limitation)
+}

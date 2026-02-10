@@ -1,0 +1,102 @@
+meta {
+  name: Approve Entity
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/{{apiVersion}}/approvals/{{pendingEntityId}}/approve
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "comments": "Approved after review. All documentation verified."
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.id: isDefined
+  res.body.status: eq "Approved"
+}
+
+script:post-response {
+  if (res.status === 200) {
+    console.log("✅ Entity approved successfully!");
+    console.log("Entity ID:", res.body.id);
+    console.log("New Status:", res.body.status);
+    console.log("Name:", res.body.name);
+    console.log("\n✅ Entity can now be activated by an agent.");
+  } else if (res.status === 400) {
+    console.error("❌ Approval failed!");
+    console.error("Reason:", res.body.detail || "Entity must be in PendingApproval status");
+  } else if (res.status === 403) {
+    console.error("❌ Access denied! Manager role required.");
+  } else if (res.status === 404) {
+    console.error("❌ Entity not found!");
+  } else {
+    console.error("❌ Approval failed!");
+  }
+}
+
+docs {
+  # Approve Entity
+  
+  Approves an entity that is pending manager approval.
+  
+  ## Authentication
+  Requires: **Manager** role
+  
+  ## Path Parameters
+  - **pendingEntityId**: Entity unique identifier (GUID)
+  
+  ## Request Body
+  - **comments** (optional): Approval comments/notes
+  
+  ## Prerequisites
+  Entity must be in **PendingApproval** status
+  
+  ## Status Transition
+  - **PendingApproval** → **Approved**
+  
+  ## Response
+  - **id**: Entity unique identifier
+  - **status**: New status (Approved)
+  - All other entity fields
+  
+  ## Workflow
+  1. Manager reviews pending approvals
+  2. Manager approves entity with optional comments
+  3. Entity status changes to Approved
+  4. Agent can now activate the entity
+  
+  ## Approval Record
+  An approval record is created with:
+  - Entity ID
+  - Manager ID (from JWT token)
+  - Approval decision (true)
+  - Comments
+  - Decision date
+  
+  ## Error Responses
+  
+  ### 400 Bad Request
+  Entity is not in PendingApproval status
+  
+  ### 403 Forbidden
+  User does not have Manager role
+  
+  ### 404 Not Found
+  Entity does not exist or belongs to different tenant
+  
+  ## Notes
+  - Entity ID is read from environment variable `pendingEntityId`
+  - Set by running "Get Pending Approvals" first
+  - Comments are optional but recommended for audit trail
+}

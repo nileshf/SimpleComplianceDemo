@@ -1,0 +1,74 @@
+meta {
+  name: Get Entity by ID
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/{{apiVersion}}/entities/{{entityId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.id: isDefined
+  res.body.name: isDefined
+  res.body.status: isDefined
+}
+
+script:post-response {
+  if (res.status === 200) {
+    console.log("✅ Entity retrieved successfully!");
+    console.log("Entity ID:", res.body.id);
+    console.log("Name:", res.body.name);
+    console.log("Status:", res.body.status);
+    console.log("Verification Date:", res.body.verificationDate || "Not verified");
+  } else if (res.status === 404) {
+    console.error("❌ Entity not found!");
+  } else {
+    console.error("❌ Failed to retrieve entity!");
+  }
+}
+
+docs {
+  # Get Entity by ID
+  
+  Retrieves a single entity by its unique identifier.
+  
+  ## Authentication
+  Requires: **Agent** or **Manager** role
+  
+  ## Path Parameters
+  - **entityId**: Entity unique identifier (GUID)
+  
+  ## Response
+  - **id**: Entity unique identifier
+  - **name**: Entity name
+  - **identificationNumber**: ID/passport number
+  - **email**: Email address
+  - **phoneNumber**: Phone number
+  - **status**: Current status (Draft, Verified, PendingApproval, Approved, Rejected, Active)
+  - **transactionValue**: Transaction value
+  - **verificationDate**: Verification timestamp
+  - **verificationResult**: Verification result message
+  - **tenantId**: Tenant identifier
+  - **createdDate**: Creation timestamp
+  
+  ## Status Values
+  - **Draft**: Initial state after creation
+  - **Verified**: Passed verification checks
+  - **PendingApproval**: Waiting for manager approval
+  - **Approved**: Approved by manager
+  - **Rejected**: Rejected by manager
+  - **Active**: Activated and ready for use
+  
+  ## Notes
+  - Entity ID is read from environment variable `entityId`
+  - Set `entityId` by running "Create Entity" first
+  - Tenant isolation ensures you can only see entities from your tenant
+}

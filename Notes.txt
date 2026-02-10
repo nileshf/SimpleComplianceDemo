@@ -1,0 +1,81 @@
+cd  Projects\Demo\SimpleComplianceDemo
+dotnet build
+
+
+dotnet run  --project SimpleComplianceDemo.Api
+Start-Sleep -Seconds 10
+
+git config --global user.name "nileshf"
+git config --global user.email "nileshf@gmail.com"
+
+gh auth login
+gh auth status
+
+$env:JIRA_BASE_URL="https://nileshf.atlassian.net"
+$env:JIRA_USER_EMAIL="nileshf@gmail.com"
+$env:JIRA_API_TOKEN="ATATT3xFfGF0pR8MQUywPIOzhNEZN_Cpfjz2eoQ9pi7cPBOuE55OvYLNXq4OrBsENseHVr9l72dlklc3qYdV11OZN-QZGhq_ZJplEThiYh4-tAIVAkpR_t_GyG0vNtZW_sdokUSAaaw5Up1mQvbEqMpFcmQ6FfWV2dQFLcl1XTKkSQVVj6UqsE4=7770F8E6"
+
+
+$env:CONFLUENCE_URL="https://nileshf.atlassian.net/wiki"
+$env:CONFLUENCE_USERNAME="nileshf@gmail.com"
+$env:CONFLUENCE_API_TOKEN="ATATT3xFfGF0sT7J-JU64S0IpzNUyuJVsSDIh5MqnnvjXWbtwSkO93QF_UhtWJoD9aTrLJ6TLzaNIX9R9FX2vEsV9NQiqMxabwjibFuYkmx9bM_3zOjwB4M8Z37WYKs-qjCHBytvKOlXKBJI3NAwOgKRR86q5eeVeQAdqo2ZB576_QgBVsPWH9Q=02CE236F"
+
+$base64AuthInfo = [Convert]::ToBase64String([Text.Encoding]::ASCII.GetBytes("${env:JIRA_USER_EMAIL}:${env:JIRA_API_TOKEN}"))
+$response = Invoke-RestMethod -Uri "$env:JIRA_BASE_URL/jira/software/projects/DEMO/boards/102" -Headers @{Authorization = "Basic $base64AuthInfo"}
+Write-Host "`n✅ Available Issue Types for project DEMO:" -ForegroundColor Green
+
+
+
+
+# Save script
+#!/bin/bash
+curl -X POST \
+  -H "Content-Type: application/json" \
+  -u "$JIRA_USER_EMAIL:$JIRA_API_TOKEN" \
+  -d '{
+    "fields": {
+      "project": {"key": "DEMO"},
+      "summary": "Add email validation to entity creation",
+      "description": "Enhance entity creation to validate email format before saving",
+      "issuetype": {"name": "Story"}
+    }
+  }' \
+  "$JIRA_BASE_URL/rest/api/3/issue"
+
+# Response will include issue key (e.g., DEMO-101)
+'@ | Set-Content script.sh
+# Run script in WSL
+sh script.sh
+
+First, Let's Find Your Available Issue Types
+# Set your credentials
+$env:JIRA_BASE_URL = "https://your-domain.atlassian.net"
+$env:JIRA_USER_EMAIL = "your.email@example.com"
+$env:JIRA_API_TOKEN = "your-jira-api-token"
+
+# Create auth header
+$base64AuthInfo = [Convert]::ToBase64String([Text.Encoding]::ASCII.GetBytes("${env:JIRA_USER_EMAIL}:${env:JIRA_API_TOKEN}"))
+
+# Get issue types for your project
+$response = Invoke-RestMethod -Uri "$env:JIRA_BASE_URL/jira/software/projects/DEMO/boards/102" -Headers @{Authorization = "Basic $base64AuthInfo"}
+
+
+
+# Display available issue types
+Write-Host "`n✅ Available Issue Types for project DEMO:" -ForegroundColor Green
+$response.issueTypes | ForEach-Object {Write-Host "  - $($_.name) (id: $($_.id))" -ForegroundColor Cyan}
+🛠️ Fixed Option 2: Using curl.exe with Correct Issue Type
+Once you know your issue types, use one of these:
+
+If your project uses "Task" instead of "Story":
+curl.exe -X POST `
+  -H "Content-Type: application/json" `
+  -u "${env:JIRA_USER_EMAIL}:${env:JIRA_API_TOKEN}" `
+  -d '{\"fields\": {\"project\": {\"key\": \"DEMO\"},\"summary\": \"Add email validation to entity creation\",\"description\": \"Enhance entity creation to validate email format before saving\",\"issuetype\": {\"name\": \"Task\"}}}' `
+  "$env:JIRA_BASE_URL/rest/api/3/issue"
+If your project uses "Bug":
+curl.exe -X POST `
+  -H "Content-Type: application/json" `
+  -u "${env:JIRA_USER_EMAIL}:${env:JIRA_API_TOKEN}" `
+  -d '{\"fields\": {\"project\": {\"key\": \"DEMO\"},\"summary\": \"Add email validation to entity creation\",\"description\": \"Enhance entity creation to validate email format before saving\",\"issuetype\": {\"name\": \"Bug\"}}}' `
+  "$env:JIRA_BASE_URL/rest/api/3/issue"

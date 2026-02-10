@@ -1,0 +1,92 @@
+meta {
+  name: Get All Entities
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/{{apiVersion}}/entities?pageNumber=1&pageSize=10
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+params:query {
+  pageNumber: 1
+  pageSize: 10
+  ~status: Draft
+}
+
+assert {
+  res.status: eq 200
+  res.body.items: isArray
+  res.body.pageNumber: isDefined
+  res.body.pageSize: isDefined
+  res.body.totalCount: isDefined
+}
+
+script:post-response {
+  if (res.status === 200) {
+    console.log("✅ Entities retrieved successfully!");
+    console.log("Total Count:", res.body.totalCount);
+    console.log("Page:", res.body.pageNumber, "of", res.body.totalPages);
+    console.log("Items on this page:", res.body.items.length);
+    
+    if (res.body.items.length > 0) {
+      console.log("\nFirst entity:");
+      console.log("  ID:", res.body.items[0].id);
+      console.log("  Name:", res.body.items[0].name);
+      console.log("  Status:", res.body.items[0].status);
+    }
+  } else {
+    console.error("❌ Failed to retrieve entities!");
+  }
+}
+
+docs {
+  # Get All Entities
+  
+  Retrieves a paginated list of entities for the current tenant.
+  
+  ## Authentication
+  Requires: **Agent** or **Manager** role
+  
+  ## Query Parameters
+  - **pageNumber** (optional): Page number (default: 1)
+  - **pageSize** (optional): Items per page (default: 10, max: 100)
+  - **status** (optional): Filter by status (Draft, Verified, PendingApproval, Approved, Rejected, Active)
+  
+  ## Response
+  - **items**: Array of entity objects
+  - **pageNumber**: Current page number
+  - **pageSize**: Items per page
+  - **totalCount**: Total number of entities
+  - **totalPages**: Total number of pages
+  - **hasPreviousPage**: Whether there's a previous page
+  - **hasNextPage**: Whether there's a next page
+  
+  ## Examples
+  
+  ### Get all entities (paginated)
+  ```
+  GET /api/v1/entities?pageNumber=1&pageSize=10
+  ```
+  
+  ### Filter by status
+  ```
+  GET /api/v1/entities?status=PendingApproval&pageNumber=1&pageSize=10
+  ```
+  
+  ### Get second page
+  ```
+  GET /api/v1/entities?pageNumber=2&pageSize=10
+  ```
+  
+  ## Notes
+  - Results are automatically filtered by tenant (tenant isolation)
+  - Default page size is 10, maximum is 100
+  - Status filter is case-sensitive
+}

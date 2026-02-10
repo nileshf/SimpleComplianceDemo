@@ -1,0 +1,109 @@
+meta {
+  name: Trigger Verification
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/api/{{apiVersion}}/entities/{{entityId}}/verify
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.id: isDefined
+  res.body.status: isDefined
+  res.body.verificationDate: isDefined
+}
+
+script:post-response {
+  if (res.status === 200) {
+    console.log("✅ Verification triggered successfully!");
+    console.log("Entity ID:", res.body.id);
+    console.log("New Status:", res.body.status);
+    console.log("Verification Result:", res.body.verificationResult);
+    
+    if (res.body.status === "Verified") {
+      console.log("✅ Verification passed! Entity can be activated.");
+    } else if (res.body.status === "PendingApproval") {
+      console.log("⏳ Verification passed but requires manager approval (high value).");
+    } else {
+      console.log("❌ Verification failed!");
+    }
+  } else if (res.status === 404) {
+    console.error("❌ Entity not found!");
+  } else {
+    console.error("❌ Verification failed!");
+  }
+}
+
+docs {
+  # Trigger Verification
+  
+  Triggers verification for an entity in Draft status.
+  
+  ## Authentication
+  Requires: **Agent** role
+  
+  ## Path Parameters
+  - **entityId**: Entity unique identifier (GUID)
+  
+  ## Verification Logic
+  
+  ### RICA/FICA (Telecom/Banking)
+  - Validates South African ID number using Luhn algorithm
+  - Format: 13 digits (YYMMDDSSSSCZZ)
+  
+  ### Travel
+  - Validates passport format
+  - Format: Alphanumeric, 6-9 characters
+  
+  ## Status Transitions
+  
+  ### Successful Verification (Low Value)
+  - **Draft** → **Verified**
+  - Entity can be activated directly
+  
+  ### Successful Verification (High Value)
+  - **Draft** → **PendingApproval**
+  - Requires manager approval before activation
+  - Threshold: > R10,000 (RICA), > R5,000 (FICA), > R15,000 (Travel)
+  
+  ### Failed Verification
+  - **Draft** → **PendingApproval**
+  - Requires manager review and approval
+  
+  ## Response
+  - **id**: Entity unique identifier
+  - **status**: New status (Verified or PendingApproval)
+  - **verificationDate**: Verification timestamp
+  - **verificationResult**: Verification result message
+  - All other entity fields
+  
+  ## Examples
+  
+  ### Valid SA ID (RICA/FICA)
+  ```
+  8001015009087 → Verified
+  ```
+  
+  ### Invalid SA ID (RICA/FICA)
+  ```
+  1234567890123 → PendingApproval (failed verification)
+  ```
+  
+  ### Valid Passport (Travel)
+  ```
+  A12345678 → Verified
+  ```
+  
+  ## Notes
+  - Entity ID is read from environment variable `entityId`
+  - Entity must be in Draft status
+  - Verification is mock implementation for demo purposes
+}

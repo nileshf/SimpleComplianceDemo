@@ -1,0 +1,219 @@
+[2026-02-09 15:29:40.489 +02:00] [INF] Starting Simple Compliance Demo API {}
+[2026-02-09 15:29:40.679 +02:00] [FTL] Application terminated unexpectedly {}
+Microsoft.Extensions.Hosting.HostAbortedException: The host was aborted.
+   at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.ThrowHostAborted()
+   at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.OnNext(KeyValuePair`2 value)
+   at System.Diagnostics.DiagnosticListener.Write(String name, Object value)
+   at System.Diagnostics.DiagnosticSource.Write[T](String name, T value)
+   at Microsoft.Extensions.Hosting.HostBuilder.ResolveHost(IServiceProvider serviceProvider, DiagnosticListener diagnosticListener)
+   at Microsoft.Extensions.Hosting.HostApplicationBuilder.Build()
+   at Microsoft.AspNetCore.Builder.WebApplicationBuilder.Build()
+   at Program.<Main>$(String[] args) in C:\Projects\Demo\SimpleComplianceDemo\SimpleComplianceDemo.Api\Program.cs:line 30
+[2026-02-09 15:33:38.124 +02:00] [INF] Starting Simple Compliance Demo API {}
+[2026-02-09 15:33:38.262 +02:00] [FTL] Application terminated unexpectedly {}
+Microsoft.Extensions.Hosting.HostAbortedException: The host was aborted.
+   at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.ThrowHostAborted()
+   at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.OnNext(KeyValuePair`2 value)
+   at System.Diagnostics.DiagnosticListener.Write(String name, Object value)
+   at System.Diagnostics.DiagnosticSource.Write[T](String name, T value)
+   at Microsoft.Extensions.Hosting.HostBuilder.ResolveHost(IServiceProvider serviceProvider, DiagnosticListener diagnosticListener)
+   at Microsoft.Extensions.Hosting.HostApplicationBuilder.Build()
+   at Microsoft.AspNetCore.Builder.WebApplicationBuilder.Build()
+   at Program.<Main>$(String[] args) in C:\Projects\Demo\SimpleComplianceDemo\SimpleComplianceDemo.Api\Program.cs:line 33
+[2026-02-09 15:35:00.601 +02:00] [INF] Starting Simple Compliance Demo API {}
+[2026-02-09 15:35:00.724 +02:00] [FTL] Application terminated unexpectedly {}
+Microsoft.Extensions.Hosting.HostAbortedException: The host was aborted.
+   at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.ThrowHostAborted()
+   at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.OnNext(KeyValuePair`2 value)
+   at System.Diagnostics.DiagnosticListener.Write(String name, Object value)
+   at System.Diagnostics.DiagnosticSource.Write[T](String name, T value)
+   at Microsoft.Extensions.Hosting.HostBuilder.ResolveHost(IServiceProvider serviceProvider, DiagnosticListener diagnosticListener)
+   at Microsoft.Extensions.Hosting.HostApplicationBuilder.Build()
+   at Microsoft.AspNetCore.Builder.WebApplicationBuilder.Build()
+   at Program.<Main>$(String[] args) in C:\Projects\Demo\SimpleComplianceDemo\SimpleComplianceDemo.Api\Program.cs:line 33
+[2026-02-09 20:47:31.655 +02:00] [INF] Starting Simple Compliance Demo API {}
+[2026-02-09 20:47:32.216 +02:00] [FTL] Application terminated unexpectedly {}
+Microsoft.Extensions.Hosting.HostAbortedException: The host was aborted.
+   at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.ThrowHostAborted()
+   at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.OnNext(KeyValuePair`2 value)
+   at System.Diagnostics.DiagnosticListener.Write(String name, Object value)
+   at System.Diagnostics.DiagnosticSource.Write[T](String name, T value)
+   at Microsoft.Extensions.Hosting.HostBuilder.ResolveHost(IServiceProvider serviceProvider, DiagnosticListener diagnosticListener)
+   at Microsoft.Extensions.Hosting.HostApplicationBuilder.Build()
+   at Microsoft.AspNetCore.Builder.WebApplicationBuilder.Build()
+   at Program.<Main>$(String[] args) in C:\Projects\Demo\SimpleComplianceDemo\SimpleComplianceDemo.Api\Program.cs:line 102
+[2026-02-09 20:48:36.060 +02:00] [INF] Starting Simple Compliance Demo API {}
+[2026-02-09 20:48:36.173 +02:00] [FTL] Application terminated unexpectedly {}
+Microsoft.Extensions.Hosting.HostAbortedException: The host was aborted.
+   at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.ThrowHostAborted()
+   at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.OnNext(KeyValuePair`2 value)
+   at System.Diagnostics.DiagnosticListener.Write(String name, Object value)
+   at System.Diagnostics.DiagnosticSource.Write[T](String name, T value)
+   at Microsoft.Extensions.Hosting.HostBuilder.ResolveHost(IServiceProvider serviceProvider, DiagnosticListener diagnosticListener)
+   at Microsoft.Extensions.Hosting.HostApplicationBuilder.Build()
+   at Microsoft.AspNetCore.Builder.WebApplicationBuilder.Build()
+   at Program.<Main>$(String[] args) in C:\Projects\Demo\SimpleComplianceDemo\SimpleComplianceDemo.Api\Program.cs:line 102
+[2026-02-09 20:51:11.017 +02:00] [INF] Starting Simple Compliance Demo API {}
+[2026-02-09 20:51:11.144 +02:00] [FTL] Application terminated unexpectedly {}
+Microsoft.Extensions.Hosting.HostAbortedException: The host was aborted.
+   at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.ThrowHostAborted()
+   at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.OnNext(KeyValuePair`2 value)
+   at System.Diagnostics.DiagnosticListener.Write(String name, Object value)
+   at System.Diagnostics.DiagnosticSource.Write[T](String name, T value)
+   at Microsoft.Extensions.Hosting.HostBuilder.ResolveHost(IServiceProvider serviceProvider, DiagnosticListener diagnosticListener)
+   at Microsoft.Extensions.Hosting.HostApplicationBuilder.Build()
+   at Microsoft.AspNetCore.Builder.WebApplicationBuilder.Build()
+   at Program.<Main>$(String[] args) in C:\Projects\Demo\SimpleComplianceDemo\SimpleComplianceDemo.Api\Program.cs:line 102
+[2026-02-09 20:51:30.471 +02:00] [INF] Starting Simple Compliance Demo API {}
+[2026-02-09 20:51:30.588 +02:00] [FTL] Application terminated unexpectedly {}
+Microsoft.Extensions.Hosting.HostAbortedException: The host was aborted.
+   at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.ThrowHostAborted()
+   at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.OnNext(KeyValuePair`2 value)
+   at System.Diagnostics.DiagnosticListener.Write(String name, Object value)
+   at System.Diagnostics.DiagnosticSource.Write[T](String name, T value)
+   at Microsoft.Extensions.Hosting.HostBuilder.ResolveHost(IServiceProvider serviceProvider, DiagnosticListener diagnosticListener)
+   at Microsoft.Extensions.Hosting.HostApplicationBuilder.Build()
+   at Microsoft.AspNetCore.Builder.WebApplicationBuilder.Build()
+   at Program.<Main>$(String[] args) in C:\Projects\Demo\SimpleComplianceDemo\SimpleComplianceDemo.Api\Program.cs:line 102
+[2026-02-09 20:57:53.647 +02:00] [INF] Starting Simple Compliance Demo API {}
+[2026-02-09 20:57:53.998 +02:00] [INF] Simple Compliance Demo API started successfully {}
+[2026-02-09 20:58:59.788 +02:00] [WRN] Failed to determine the https port for redirect. {"EventId":{"Id":3,"Name":"FailedToDeterminePort"},"SourceContext":"Microsoft.AspNetCore.HttpsPolicy.HttpsRedirectionMiddleware","RequestId":"0HNJ81L4BD6RE:00000001","RequestPath":"/health","ConnectionId":"0HNJ81L4BD6RE"}
+[2026-02-09 20:59:00.102 +02:00] [WRN] TenantId not found in HttpContext.Items. Returning empty tenant ID. {"SourceContext":"SimpleComplianceDemo.Infrastructure.Data.ComplianceDbContext","RequestId":"0HNJ81L4BD6RE:00000001","RequestPath":"/health","ConnectionId":"0HNJ81L4BD6RE"}
+[2026-02-09 20:59:00.108 +02:00] [INF] ComplianceDbContext model created with tenant filtering enabled {"SourceContext":"SimpleComplianceDemo.Infrastructure.Data.ComplianceDbContext","RequestId":"0HNJ81L4BD6RE:00000001","RequestPath":"/health","ConnectionId":"0HNJ81L4BD6RE"}
+[2026-02-09 20:59:00.164 +02:00] [WRN] Sensitive data logging is enabled. Log entries and exception messages may include sensitive application data; this mode should only be enabled during development. {"EventId":{"Id":10400,"Name":"Microsoft.EntityFrameworkCore.Infrastructure.SensitiveDataLoggingEnabledWarning"},"SourceContext":"Microsoft.EntityFrameworkCore.Model.Validation","RequestId":"0HNJ81L4BD6RE:00000001","RequestPath":"/health","ConnectionId":"0HNJ81L4BD6RE"}
+[2026-02-09 20:59:00.200 +02:00] [WRN] The 'EntityStatus' property 'Status' on entity type 'Entity' is configured with a database-generated default, but has no configured sentinel value. The database-generated default will always be used for inserts when the property has the value '0', since this is the CLR default for the 'EntityStatus' type. Consider using a nullable type, using a nullable backing field, or setting the sentinel value for the property to ensure the database default is used when, and only when, appropriate. See https://aka.ms/efcore-docs-default-values for more information. {"EventId":{"Id":20601,"Name":"Microsoft.EntityFrameworkCore.Model.Validation.BoolWithDefaultWarning"},"SourceContext":"Microsoft.EntityFrameworkCore.Model.Validation","RequestId":"0HNJ81L4BD6RE:00000001","RequestPath":"/health","ConnectionId":"0HNJ81L4BD6RE"}
+[2026-02-09 20:59:00.206 +02:00] [WRN] The 'RoleType' property 'Role' on entity type 'User' is configured with a database-generated default, but has no configured sentinel value. The database-generated default will always be used for inserts when the property has the value '0', since this is the CLR default for the 'RoleType' type. Consider using a nullable type, using a nullable backing field, or setting the sentinel value for the property to ensure the database default is used when, and only when, appropriate. See https://aka.ms/efcore-docs-default-values for more information. {"EventId":{"Id":20601,"Name":"Microsoft.EntityFrameworkCore.Model.Validation.BoolWithDefaultWarning"},"SourceContext":"Microsoft.EntityFrameworkCore.Model.Validation","RequestId":"0HNJ81L4BD6RE:00000001","RequestPath":"/health","ConnectionId":"0HNJ81L4BD6RE"}
+[2026-02-09 20:59:00.249 +02:00] [WRN] Tenant identifier not found in request. Host: localhost, Headers: No X-Tenant-Subdomain {"SourceContext":"SimpleComplianceDemo.Api.Middleware.TenantMiddleware","RequestId":"0HNJ81L4BD6RE:00000001","RequestPath":"/health","ConnectionId":"0HNJ81L4BD6RE"}
+[2026-02-09 20:59:29.844 +02:00] [WRN] Tenant identifier not found in request. Host: localhost, Headers: No X-Tenant-Subdomain {"SourceContext":"SimpleComplianceDemo.Api.Middleware.TenantMiddleware","RequestId":"0HNJ81L4BD6RE:00000002","RequestPath":"/api/v1/health","ConnectionId":"0HNJ81L4BD6RE"}
+[2026-02-09 21:02:39.359 +02:00] [WRN] Tenant identifier not found in request. Host: localhost, Headers: No X-Tenant-Subdomain {"SourceContext":"SimpleComplianceDemo.Api.Middleware.TenantMiddleware","RequestId":"0HNJ81L4BD6RF:00000001","RequestPath":"/","ConnectionId":"0HNJ81L4BD6RF"}
+[2026-02-09 21:03:01.683 +02:00] [WRN] Tenant identifier not found in request. Host: localhost, Headers: No X-Tenant-Subdomain {"SourceContext":"SimpleComplianceDemo.Api.Middleware.TenantMiddleware","RequestId":"0HNJ81L4BD6RF:00000003","RequestPath":"/api/v1.0/Health","ConnectionId":"0HNJ81L4BD6RF"}
+[2026-02-09 21:03:13.627 +02:00] [WRN] Tenant identifier not found in request. Host: localhost, Headers: No X-Tenant-Subdomain {"SourceContext":"SimpleComplianceDemo.Api.Middleware.TenantMiddleware","RequestId":"0HNJ81L4BD6RF:00000004","RequestPath":"/api/v1/Health","ConnectionId":"0HNJ81L4BD6RF"}
+[2026-02-09 21:03:44.088 +02:00] [WRN] Tenant identifier not found in request. Host: localhost, Headers: No X-Tenant-Subdomain {"SourceContext":"SimpleComplianceDemo.Api.Middleware.TenantMiddleware","RequestId":"0HNJ81L4BD6RF:00000005","RequestPath":"/api/v1/Entities","ConnectionId":"0HNJ81L4BD6RF"}
+[2026-02-09 21:45:57.831 +02:00] [INF] Starting Simple Compliance Demo API {}
+[2026-02-09 21:45:58.688 +02:00] [INF] Applying database migrations... {"SourceContext":"SimpleComplianceDemo.Infrastructure.Data.DatabaseSeeder"}
+[2026-02-09 21:45:59.000 +02:00] [WRN] HttpContext is null. Returning empty tenant ID. {"SourceContext":"SimpleComplianceDemo.Infrastructure.Data.ComplianceDbContext"}
+[2026-02-09 21:45:59.006 +02:00] [INF] ComplianceDbContext model created with tenant filtering enabled {"SourceContext":"SimpleComplianceDemo.Infrastructure.Data.ComplianceDbContext"}
+[2026-02-09 21:45:59.067 +02:00] [WRN] Sensitive data logging is enabled. Log entries and exception messages may include sensitive application data; this mode should only be enabled during development. {"EventId":{"Id":10400,"Name":"Microsoft.EntityFrameworkCore.Infrastructure.SensitiveDataLoggingEnabledWarning"},"SourceContext":"Microsoft.EntityFrameworkCore.Model.Validation"}
+[2026-02-09 21:45:59.101 +02:00] [WRN] The 'EntityStatus' property 'Status' on entity type 'Entity' is configured with a database-generated default, but has no configured sentinel value. The database-generated default will always be used for inserts when the property has the value '0', since this is the CLR default for the 'EntityStatus' type. Consider using a nullable type, using a nullable backing field, or setting the sentinel value for the property to ensure the database default is used when, and only when, appropriate. See https://aka.ms/efcore-docs-default-values for more information. {"EventId":{"Id":20601,"Name":"Microsoft.EntityFrameworkCore.Model.Validation.BoolWithDefaultWarning"},"SourceContext":"Microsoft.EntityFrameworkCore.Model.Validation"}
+[2026-02-09 21:45:59.107 +02:00] [WRN] The 'RoleType' property 'Role' on entity type 'User' is configured with a database-generated default, but has no configured sentinel value. The database-generated default will always be used for inserts when the property has the value '0', since this is the CLR default for the 'RoleType' type. Consider using a nullable type, using a nullable backing field, or setting the sentinel value for the property to ensure the database default is used when, and only when, appropriate. See https://aka.ms/efcore-docs-default-values for more information. {"EventId":{"Id":20601,"Name":"Microsoft.EntityFrameworkCore.Model.Validation.BoolWithDefaultWarning"},"SourceContext":"Microsoft.EntityFrameworkCore.Model.Validation"}
+[2026-02-09 21:45:59.536 +02:00] [INF] Database migrations applied successfully {"SourceContext":"SimpleComplianceDemo.Infrastructure.Data.DatabaseSeeder"}
+[2026-02-09 21:45:59.538 +02:00] [INF] Starting database seeding... {"SourceContext":"SimpleComplianceDemo.Infrastructure.Data.DatabaseSeeder"}
+[2026-02-09 21:45:59.541 +02:00] [INF] Starting database seeding... {"SourceContext":"SimpleComplianceDemo.Infrastructure.Data.DatabaseSeeder"}
+[2026-02-09 21:45:59.704 +02:00] [INF] Seeding tenants... {"SourceContext":"SimpleComplianceDemo.Infrastructure.Data.DatabaseSeeder"}
+[2026-02-09 21:45:59.777 +02:00] [INF] Seeded 3 tenants {"SourceContext":"SimpleComplianceDemo.Infrastructure.Data.DatabaseSeeder"}
+[2026-02-09 21:45:59.779 +02:00] [INF] Seeding users... {"SourceContext":"SimpleComplianceDemo.Infrastructure.Data.DatabaseSeeder"}
+[2026-02-09 21:45:59.830 +02:00] [INF] Created users for tenant TelecomConnect: agent@rica.demo (Agent123!), manager@rica.demo (Manager123!) {"SourceContext":"SimpleComplianceDemo.Infrastructure.Data.DatabaseSeeder"}
+[2026-02-09 21:45:59.879 +02:00] [INF] Created users for tenant SecureBank: agent@fica.demo (Agent123!), manager@fica.demo (Manager123!) {"SourceContext":"SimpleComplianceDemo.Infrastructure.Data.DatabaseSeeder"}
+[2026-02-09 21:45:59.925 +02:00] [INF] Created users for tenant GlobalTravel: agent@travel.demo (Agent123!), manager@travel.demo (Manager123!) {"SourceContext":"SimpleComplianceDemo.Infrastructure.Data.DatabaseSeeder"}
+[2026-02-09 21:45:59.952 +02:00] [INF] Seeded 6 users {"SourceContext":"SimpleComplianceDemo.Infrastructure.Data.DatabaseSeeder"}
+[2026-02-09 21:45:59.956 +02:00] [INF] Seeding sample entities... {"SourceContext":"SimpleComplianceDemo.Infrastructure.Data.DatabaseSeeder"}
+[2026-02-09 21:46:00.017 +02:00] [ERR] An error occurred while seeding the database {"SourceContext":"SimpleComplianceDemo.Infrastructure.Data.DatabaseSeeder"}
+System.InvalidOperationException: Sequence contains no elements.
+   at Microsoft.EntityFrameworkCore.Query.ShapedQueryCompilingExpressionVisitor.SingleAsync[TSource](IAsyncEnumerable`1 asyncEnumerable, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.ShapedQueryCompilingExpressionVisitor.SingleAsync[TSource](IAsyncEnumerable`1 asyncEnumerable, CancellationToken cancellationToken)
+   at SimpleComplianceDemo.Infrastructure.Data.DatabaseSeeder.SeedSampleEntitiesAsync(List`1 tenants) in C:\Projects\Demo\SimpleComplianceDemo\SimpleComplianceDemo.Infrastructure\Data\DatabaseSeeder.cs:line 242
+   at SimpleComplianceDemo.Infrastructure.Data.DatabaseSeeder.SeedAsync() in C:\Projects\Demo\SimpleComplianceDemo\SimpleComplianceDemo.Infrastructure\Data\DatabaseSeeder.cs:line 47
+   at SimpleComplianceDemo.Infrastructure.Data.DatabaseSeederExtensions.SeedDatabaseAsync(IApplicationBuilder app) in C:\Projects\Demo\SimpleComplianceDemo\SimpleComplianceDemo.Infrastructure\Data\DatabaseSeederExtensions.cs:line 31
+[2026-02-09 21:46:00.046 +02:00] [FTL] Application terminated unexpectedly {}
+System.InvalidOperationException: Sequence contains no elements.
+   at Microsoft.EntityFrameworkCore.Query.ShapedQueryCompilingExpressionVisitor.SingleAsync[TSource](IAsyncEnumerable`1 asyncEnumerable, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.ShapedQueryCompilingExpressionVisitor.SingleAsync[TSource](IAsyncEnumerable`1 asyncEnumerable, CancellationToken cancellationToken)
+   at SimpleComplianceDemo.Infrastructure.Data.DatabaseSeeder.SeedSampleEntitiesAsync(List`1 tenants) in C:\Projects\Demo\SimpleComplianceDemo\SimpleComplianceDemo.Infrastructure\Data\DatabaseSeeder.cs:line 242
+   at SimpleComplianceDemo.Infrastructure.Data.DatabaseSeeder.SeedAsync() in C:\Projects\Demo\SimpleComplianceDemo\SimpleComplianceDemo.Infrastructure\Data\DatabaseSeeder.cs:line 47
+   at SimpleComplianceDemo.Infrastructure.Data.DatabaseSeederExtensions.SeedDatabaseAsync(IApplicationBuilder app) in C:\Projects\Demo\SimpleComplianceDemo\SimpleComplianceDemo.Infrastructure\Data\DatabaseSeederExtensions.cs:line 31
+   at Program.<Main>$(String[] args) in C:\Projects\Demo\SimpleComplianceDemo\SimpleComplianceDemo.Api\Program.cs:line 128
+[2026-02-09 21:47:15.319 +02:00] [INF] Starting Simple Compliance Demo API {}
+[2026-02-09 21:47:15.515 +02:00] [INF] Applying database migrations... {"SourceContext":"SimpleComplianceDemo.Infrastructure.Data.DatabaseSeeder"}
+[2026-02-09 21:47:15.848 +02:00] [WRN] HttpContext is null. Returning empty tenant ID. {"SourceContext":"SimpleComplianceDemo.Infrastructure.Data.ComplianceDbContext"}
+[2026-02-09 21:47:15.857 +02:00] [INF] ComplianceDbContext model created with tenant filtering enabled {"SourceContext":"SimpleComplianceDemo.Infrastructure.Data.ComplianceDbContext"}
+[2026-02-09 21:47:15.930 +02:00] [WRN] Sensitive data logging is enabled. Log entries and exception messages may include sensitive application data; this mode should only be enabled during development. {"EventId":{"Id":10400,"Name":"Microsoft.EntityFrameworkCore.Infrastructure.SensitiveDataLoggingEnabledWarning"},"SourceContext":"Microsoft.EntityFrameworkCore.Model.Validation"}
+[2026-02-09 21:47:15.966 +02:00] [WRN] The 'EntityStatus' property 'Status' on entity type 'Entity' is configured with a database-generated default, but has no configured sentinel value. The database-generated default will always be used for inserts when the property has the value '0', since this is the CLR default for the 'EntityStatus' type. Consider using a nullable type, using a nullable backing field, or setting the sentinel value for the property to ensure the database default is used when, and only when, appropriate. See https://aka.ms/efcore-docs-default-values for more information. {"EventId":{"Id":20601,"Name":"Microsoft.EntityFrameworkCore.Model.Validation.BoolWithDefaultWarning"},"SourceContext":"Microsoft.EntityFrameworkCore.Model.Validation"}
+[2026-02-09 21:47:15.974 +02:00] [WRN] The 'RoleType' property 'Role' on entity type 'User' is configured with a database-generated default, but has no configured sentinel value. The database-generated default will always be used for inserts when the property has the value '0', since this is the CLR default for the 'RoleType' type. Consider using a nullable type, using a nullable backing field, or setting the sentinel value for the property to ensure the database default is used when, and only when, appropriate. See https://aka.ms/efcore-docs-default-values for more information. {"EventId":{"Id":20601,"Name":"Microsoft.EntityFrameworkCore.Model.Validation.BoolWithDefaultWarning"},"SourceContext":"Microsoft.EntityFrameworkCore.Model.Validation"}
+[2026-02-09 21:47:16.399 +02:00] [INF] Database migrations applied successfully {"SourceContext":"SimpleComplianceDemo.Infrastructure.Data.DatabaseSeeder"}
+[2026-02-09 21:47:16.400 +02:00] [INF] Starting database seeding... {"SourceContext":"SimpleComplianceDemo.Infrastructure.Data.DatabaseSeeder"}
+[2026-02-09 21:47:16.403 +02:00] [INF] Starting database seeding... {"SourceContext":"SimpleComplianceDemo.Infrastructure.Data.DatabaseSeeder"}
+[2026-02-09 21:47:16.551 +02:00] [INF] Seeding tenants... {"SourceContext":"SimpleComplianceDemo.Infrastructure.Data.DatabaseSeeder"}
+[2026-02-09 21:47:16.612 +02:00] [INF] Seeded 3 tenants {"SourceContext":"SimpleComplianceDemo.Infrastructure.Data.DatabaseSeeder"}
+[2026-02-09 21:47:16.616 +02:00] [INF] Seeding users... {"SourceContext":"SimpleComplianceDemo.Infrastructure.Data.DatabaseSeeder"}
+[2026-02-09 21:47:16.676 +02:00] [INF] Created users for tenant TelecomConnect: agent@rica.demo (Agent123!), manager@rica.demo (Manager123!) {"SourceContext":"SimpleComplianceDemo.Infrastructure.Data.DatabaseSeeder"}
+[2026-02-09 21:47:16.728 +02:00] [INF] Created users for tenant SecureBank: agent@fica.demo (Agent123!), manager@fica.demo (Manager123!) {"SourceContext":"SimpleComplianceDemo.Infrastructure.Data.DatabaseSeeder"}
+[2026-02-09 21:47:16.793 +02:00] [INF] Created users for tenant GlobalTravel: agent@travel.demo (Agent123!), manager@travel.demo (Manager123!) {"SourceContext":"SimpleComplianceDemo.Infrastructure.Data.DatabaseSeeder"}
+[2026-02-09 21:47:16.822 +02:00] [INF] Seeded 6 users {"SourceContext":"SimpleComplianceDemo.Infrastructure.Data.DatabaseSeeder"}
+[2026-02-09 21:47:16.825 +02:00] [WRN] HttpContext is null. Returning empty tenant ID. {"SourceContext":"SimpleComplianceDemo.Infrastructure.Data.ComplianceDbContext"}
+[2026-02-09 21:47:16.852 +02:00] [ERR] Cannot save entity User with TenantId 9a4f12ed-b869-4a76-a843-17a67e9b8323 in context of TenantId 00000000-0000-0000-0000-000000000000. Cross-tenant data modification is not allowed. {"SourceContext":"SimpleComplianceDemo.Infrastructure.Data.ComplianceDbContext"}
+[2026-02-09 21:47:16.855 +02:00] [ERR] An error occurred while seeding the database {"SourceContext":"SimpleComplianceDemo.Infrastructure.Data.DatabaseSeeder"}
+System.InvalidOperationException: Cannot save entity User with TenantId 9a4f12ed-b869-4a76-a843-17a67e9b8323 in context of TenantId 00000000-0000-0000-0000-000000000000. Cross-tenant data modification is not allowed.
+   at SimpleComplianceDemo.Infrastructure.Data.ComplianceDbContext.SaveChangesAsync(CancellationToken cancellationToken) in C:\Projects\Demo\SimpleComplianceDemo\SimpleComplianceDemo.Infrastructure\Data\ComplianceDbContext.cs:line 224
+   at SimpleComplianceDemo.Infrastructure.Data.DatabaseSeeder.SeedAsync() in C:\Projects\Demo\SimpleComplianceDemo\SimpleComplianceDemo.Infrastructure\Data\DatabaseSeeder.cs:line 47
+   at SimpleComplianceDemo.Infrastructure.Data.DatabaseSeederExtensions.SeedDatabaseAsync(IApplicationBuilder app) in C:\Projects\Demo\SimpleComplianceDemo\SimpleComplianceDemo.Infrastructure\Data\DatabaseSeederExtensions.cs:line 31
+[2026-02-09 21:47:16.880 +02:00] [FTL] Application terminated unexpectedly {}
+System.InvalidOperationException: Cannot save entity User with TenantId 9a4f12ed-b869-4a76-a843-17a67e9b8323 in context of TenantId 00000000-0000-0000-0000-000000000000. Cross-tenant data modification is not allowed.
+   at SimpleComplianceDemo.Infrastructure.Data.ComplianceDbContext.SaveChangesAsync(CancellationToken cancellationToken) in C:\Projects\Demo\SimpleComplianceDemo\SimpleComplianceDemo.Infrastructure\Data\ComplianceDbContext.cs:line 224
+   at SimpleComplianceDemo.Infrastructure.Data.DatabaseSeeder.SeedAsync() in C:\Projects\Demo\SimpleComplianceDemo\SimpleComplianceDemo.Infrastructure\Data\DatabaseSeeder.cs:line 47
+   at SimpleComplianceDemo.Infrastructure.Data.DatabaseSeederExtensions.SeedDatabaseAsync(IApplicationBuilder app) in C:\Projects\Demo\SimpleComplianceDemo\SimpleComplianceDemo.Infrastructure\Data\DatabaseSeederExtensions.cs:line 31
+   at Program.<Main>$(String[] args) in C:\Projects\Demo\SimpleComplianceDemo\SimpleComplianceDemo.Api\Program.cs:line 128
+[2026-02-09 21:49:08.405 +02:00] [INF] Starting Simple Compliance Demo API {}
+[2026-02-09 21:49:08.606 +02:00] [INF] Applying database migrations... {"SourceContext":"SimpleComplianceDemo.Infrastructure.Data.DatabaseSeeder"}
+[2026-02-09 21:49:08.957 +02:00] [WRN] HttpContext is null. Returning empty tenant ID. {"SourceContext":"SimpleComplianceDemo.Infrastructure.Data.ComplianceDbContext"}
+[2026-02-09 21:49:08.962 +02:00] [INF] ComplianceDbContext model created with tenant filtering enabled {"SourceContext":"SimpleComplianceDemo.Infrastructure.Data.ComplianceDbContext"}
+[2026-02-09 21:49:09.023 +02:00] [WRN] Sensitive data logging is enabled. Log entries and exception messages may include sensitive application data; this mode should only be enabled during development. {"EventId":{"Id":10400,"Name":"Microsoft.EntityFrameworkCore.Infrastructure.SensitiveDataLoggingEnabledWarning"},"SourceContext":"Microsoft.EntityFrameworkCore.Model.Validation"}
+[2026-02-09 21:49:09.064 +02:00] [WRN] The 'EntityStatus' property 'Status' on entity type 'Entity' is configured with a database-generated default, but has no configured sentinel value. The database-generated default will always be used for inserts when the property has the value '0', since this is the CLR default for the 'EntityStatus' type. Consider using a nullable type, using a nullable backing field, or setting the sentinel value for the property to ensure the database default is used when, and only when, appropriate. See https://aka.ms/efcore-docs-default-values for more information. {"EventId":{"Id":20601,"Name":"Microsoft.EntityFrameworkCore.Model.Validation.BoolWithDefaultWarning"},"SourceContext":"Microsoft.EntityFrameworkCore.Model.Validation"}
+[2026-02-09 21:49:09.070 +02:00] [WRN] The 'RoleType' property 'Role' on entity type 'User' is configured with a database-generated default, but has no configured sentinel value. The database-generated default will always be used for inserts when the property has the value '0', since this is the CLR default for the 'RoleType' type. Consider using a nullable type, using a nullable backing field, or setting the sentinel value for the property to ensure the database default is used when, and only when, appropriate. See https://aka.ms/efcore-docs-default-values for more information. {"EventId":{"Id":20601,"Name":"Microsoft.EntityFrameworkCore.Model.Validation.BoolWithDefaultWarning"},"SourceContext":"Microsoft.EntityFrameworkCore.Model.Validation"}
+[2026-02-09 21:49:09.534 +02:00] [INF] Database migrations applied successfully {"SourceContext":"SimpleComplianceDemo.Infrastructure.Data.DatabaseSeeder"}
+[2026-02-09 21:49:09.536 +02:00] [INF] Starting database seeding... {"SourceContext":"SimpleComplianceDemo.Infrastructure.Data.DatabaseSeeder"}
+[2026-02-09 21:49:09.538 +02:00] [INF] Starting database seeding... {"SourceContext":"SimpleComplianceDemo.Infrastructure.Data.DatabaseSeeder"}
+[2026-02-09 21:49:09.717 +02:00] [INF] Seeding tenants... {"SourceContext":"SimpleComplianceDemo.Infrastructure.Data.DatabaseSeeder"}
+[2026-02-09 21:49:09.792 +02:00] [INF] Seeded 3 tenants {"SourceContext":"SimpleComplianceDemo.Infrastructure.Data.DatabaseSeeder"}
+[2026-02-09 21:49:09.795 +02:00] [INF] Seeding users... {"SourceContext":"SimpleComplianceDemo.Infrastructure.Data.DatabaseSeeder"}
+[2026-02-09 21:49:09.850 +02:00] [INF] Created users for tenant TelecomConnect: agent@rica.demo (Agent123!), manager@rica.demo (Manager123!) {"SourceContext":"SimpleComplianceDemo.Infrastructure.Data.DatabaseSeeder"}
+[2026-02-09 21:49:09.912 +02:00] [INF] Created users for tenant SecureBank: agent@fica.demo (Agent123!), manager@fica.demo (Manager123!) {"SourceContext":"SimpleComplianceDemo.Infrastructure.Data.DatabaseSeeder"}
+[2026-02-09 21:49:09.954 +02:00] [INF] Created users for tenant GlobalTravel: agent@travel.demo (Agent123!), manager@travel.demo (Manager123!) {"SourceContext":"SimpleComplianceDemo.Infrastructure.Data.DatabaseSeeder"}
+[2026-02-09 21:49:09.986 +02:00] [INF] Seeded 6 users {"SourceContext":"SimpleComplianceDemo.Infrastructure.Data.DatabaseSeeder"}
+[2026-02-09 21:49:09.989 +02:00] [WRN] HttpContext is null. Returning empty tenant ID. {"SourceContext":"SimpleComplianceDemo.Infrastructure.Data.ComplianceDbContext"}
+[2026-02-09 21:49:10.126 +02:00] [INF] Saved 9 changes to database for TenantId: "00000000-0000-0000-0000-000000000000" {"SourceContext":"SimpleComplianceDemo.Infrastructure.Data.ComplianceDbContext"}
+[2026-02-09 21:49:10.131 +02:00] [INF] Seeding sample entities... {"SourceContext":"SimpleComplianceDemo.Infrastructure.Data.DatabaseSeeder"}
+[2026-02-09 21:49:10.192 +02:00] [ERR] An error occurred while seeding the database {"SourceContext":"SimpleComplianceDemo.Infrastructure.Data.DatabaseSeeder"}
+System.InvalidOperationException: Sequence contains no elements.
+   at Microsoft.EntityFrameworkCore.Query.ShapedQueryCompilingExpressionVisitor.SingleAsync[TSource](IAsyncEnumerable`1 asyncEnumerable, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.ShapedQueryCompilingExpressionVisitor.SingleAsync[TSource](IAsyncEnumerable`1 asyncEnumerable, CancellationToken cancellationToken)
+   at SimpleComplianceDemo.Infrastructure.Data.DatabaseSeeder.SeedSampleEntitiesAsync(List`1 tenants) in C:\Projects\Demo\SimpleComplianceDemo\SimpleComplianceDemo.Infrastructure\Data\DatabaseSeeder.cs:line 256
+   at SimpleComplianceDemo.Infrastructure.Data.DatabaseSeeder.SeedAsync() in C:\Projects\Demo\SimpleComplianceDemo\SimpleComplianceDemo.Infrastructure\Data\DatabaseSeeder.cs:line 55
+   at SimpleComplianceDemo.Infrastructure.Data.DatabaseSeederExtensions.SeedDatabaseAsync(IApplicationBuilder app) in C:\Projects\Demo\SimpleComplianceDemo\SimpleComplianceDemo.Infrastructure\Data\DatabaseSeederExtensions.cs:line 31
+[2026-02-09 21:49:10.225 +02:00] [FTL] Application terminated unexpectedly {}
+System.InvalidOperationException: Sequence contains no elements.
+   at Microsoft.EntityFrameworkCore.Query.ShapedQueryCompilingExpressionVisitor.SingleAsync[TSource](IAsyncEnumerable`1 asyncEnumerable, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.ShapedQueryCompilingExpressionVisitor.SingleAsync[TSource](IAsyncEnumerable`1 asyncEnumerable, CancellationToken cancellationToken)
+   at SimpleComplianceDemo.Infrastructure.Data.DatabaseSeeder.SeedSampleEntitiesAsync(List`1 tenants) in C:\Projects\Demo\SimpleComplianceDemo\SimpleComplianceDemo.Infrastructure\Data\DatabaseSeeder.cs:line 256
+   at SimpleComplianceDemo.Infrastructure.Data.DatabaseSeeder.SeedAsync() in C:\Projects\Demo\SimpleComplianceDemo\SimpleComplianceDemo.Infrastructure\Data\DatabaseSeeder.cs:line 55
+   at SimpleComplianceDemo.Infrastructure.Data.DatabaseSeederExtensions.SeedDatabaseAsync(IApplicationBuilder app) in C:\Projects\Demo\SimpleComplianceDemo\SimpleComplianceDemo.Infrastructure\Data\DatabaseSeederExtensions.cs:line 31
+   at Program.<Main>$(String[] args) in C:\Projects\Demo\SimpleComplianceDemo\SimpleComplianceDemo.Api\Program.cs:line 128
+[2026-02-09 21:50:22.849 +02:00] [INF] Starting Simple Compliance Demo API {}
+[2026-02-09 21:50:23.108 +02:00] [INF] Applying database migrations... {"SourceContext":"SimpleComplianceDemo.Infrastructure.Data.DatabaseSeeder"}
+[2026-02-09 21:50:23.449 +02:00] [WRN] HttpContext is null. Returning empty tenant ID. {"SourceContext":"SimpleComplianceDemo.Infrastructure.Data.ComplianceDbContext"}
+[2026-02-09 21:50:23.454 +02:00] [INF] ComplianceDbContext model created with tenant filtering enabled {"SourceContext":"SimpleComplianceDemo.Infrastructure.Data.ComplianceDbContext"}
+[2026-02-09 21:50:23.525 +02:00] [WRN] Sensitive data logging is enabled. Log entries and exception messages may include sensitive application data; this mode should only be enabled during development. {"EventId":{"Id":10400,"Name":"Microsoft.EntityFrameworkCore.Infrastructure.SensitiveDataLoggingEnabledWarning"},"SourceContext":"Microsoft.EntityFrameworkCore.Model.Validation"}
+[2026-02-09 21:50:23.580 +02:00] [WRN] The 'EntityStatus' property 'Status' on entity type 'Entity' is configured with a database-generated default, but has no configured sentinel value. The database-generated default will always be used for inserts when the property has the value '0', since this is the CLR default for the 'EntityStatus' type. Consider using a nullable type, using a nullable backing field, or setting the sentinel value for the property to ensure the database default is used when, and only when, appropriate. See https://aka.ms/efcore-docs-default-values for more information. {"EventId":{"Id":20601,"Name":"Microsoft.EntityFrameworkCore.Model.Validation.BoolWithDefaultWarning"},"SourceContext":"Microsoft.EntityFrameworkCore.Model.Validation"}
+[2026-02-09 21:50:23.585 +02:00] [WRN] The 'RoleType' property 'Role' on entity type 'User' is configured with a database-generated default, but has no configured sentinel value. The database-generated default will always be used for inserts when the property has the value '0', since this is the CLR default for the 'RoleType' type. Consider using a nullable type, using a nullable backing field, or setting the sentinel value for the property to ensure the database default is used when, and only when, appropriate. See https://aka.ms/efcore-docs-default-values for more information. {"EventId":{"Id":20601,"Name":"Microsoft.EntityFrameworkCore.Model.Validation.BoolWithDefaultWarning"},"SourceContext":"Microsoft.EntityFrameworkCore.Model.Validation"}
+[2026-02-09 21:50:24.045 +02:00] [INF] Database migrations applied successfully {"SourceContext":"SimpleComplianceDemo.Infrastructure.Data.DatabaseSeeder"}
+[2026-02-09 21:50:24.046 +02:00] [INF] Starting database seeding... {"SourceContext":"SimpleComplianceDemo.Infrastructure.Data.DatabaseSeeder"}
+[2026-02-09 21:50:24.048 +02:00] [INF] Starting database seeding... {"SourceContext":"SimpleComplianceDemo.Infrastructure.Data.DatabaseSeeder"}
+[2026-02-09 21:50:24.218 +02:00] [INF] Database already seeded. Skipping. {"SourceContext":"SimpleComplianceDemo.Infrastructure.Data.DatabaseSeeder"}
+[2026-02-09 21:50:24.221 +02:00] [INF] Database seeding completed successfully {"SourceContext":"SimpleComplianceDemo.Infrastructure.Data.DatabaseSeeder"}
+[2026-02-09 21:50:24.224 +02:00] [INF] Simple Compliance Demo API started successfully {}
+[2026-02-09 21:52:24.322 +02:00] [WRN] Failed to determine the https port for redirect. {"EventId":{"Id":3,"Name":"FailedToDeterminePort"},"SourceContext":"Microsoft.AspNetCore.HttpsPolicy.HttpsRedirectionMiddleware","RequestId":"0HNJ82ILJ4PDG:00000003","RequestPath":"/api/v1/Health","ConnectionId":"0HNJ82ILJ4PDG"}
+[2026-02-09 21:52:24.351 +02:00] [WRN] Tenant identifier not found in request. Host: localhost, Headers: No X-Tenant-Subdomain {"SourceContext":"SimpleComplianceDemo.Api.Middleware.TenantMiddleware","RequestId":"0HNJ82ILJ4PDG:00000003","RequestPath":"/api/v1/Health","ConnectionId":"0HNJ82ILJ4PDG"}
+[2026-02-09 21:53:16.037 +02:00] [WRN] Tenant identifier not found in request. Host: localhost, Headers: No X-Tenant-Subdomain {"SourceContext":"SimpleComplianceDemo.Api.Middleware.TenantMiddleware","RequestId":"0HNJ82ILJ4PDG:00000004","RequestPath":"/api/v1/Auth/login","ConnectionId":"0HNJ82ILJ4PDG"}
+[2026-02-09 21:56:23.969 +02:00] [WRN] Tenant identifier not found in request. Host: localhost, Headers: No X-Tenant-Subdomain {"SourceContext":"SimpleComplianceDemo.Api.Middleware.TenantMiddleware","RequestId":"0HNJ82ILJ4PDJ:00000001","RequestPath":"/api/v1/Entities","ConnectionId":"0HNJ82ILJ4PDJ"}
+[2026-02-09 22:44:17.609 +02:00] [INF] Starting Simple Compliance Demo API {}
+[2026-02-09 22:44:18.615 +02:00] [INF] Applying database migrations... {"SourceContext":"SimpleComplianceDemo.Infrastructure.Data.DatabaseSeeder"}
+[2026-02-09 22:44:18.942 +02:00] [WRN] HttpContext is null. Returning empty tenant ID. {"SourceContext":"SimpleComplianceDemo.Infrastructure.Data.ComplianceDbContext"}
+[2026-02-09 22:44:18.946 +02:00] [INF] ComplianceDbContext model created with tenant filtering enabled {"SourceContext":"SimpleComplianceDemo.Infrastructure.Data.ComplianceDbContext"}
+[2026-02-09 22:44:19.000 +02:00] [WRN] Sensitive data logging is enabled. Log entries and exception messages may include sensitive application data; this mode should only be enabled during development. {"EventId":{"Id":10400,"Name":"Microsoft.EntityFrameworkCore.Infrastructure.SensitiveDataLoggingEnabledWarning"},"SourceContext":"Microsoft.EntityFrameworkCore.Model.Validation"}
+[2026-02-09 22:44:19.041 +02:00] [WRN] The 'EntityStatus' property 'Status' on entity type 'Entity' is configured with a database-generated default, but has no configured sentinel value. The database-generated default will always be used for inserts when the property has the value '0', since this is the CLR default for the 'EntityStatus' type. Consider using a nullable type, using a nullable backing field, or setting the sentinel value for the property to ensure the database default is used when, and only when, appropriate. See https://aka.ms/efcore-docs-default-values for more information. {"EventId":{"Id":20601,"Name":"Microsoft.EntityFrameworkCore.Model.Validation.BoolWithDefaultWarning"},"SourceContext":"Microsoft.EntityFrameworkCore.Model.Validation"}
+[2026-02-09 22:44:19.046 +02:00] [WRN] The 'RoleType' property 'Role' on entity type 'User' is configured with a database-generated default, but has no configured sentinel value. The database-generated default will always be used for inserts when the property has the value '0', since this is the CLR default for the 'RoleType' type. Consider using a nullable type, using a nullable backing field, or setting the sentinel value for the property to ensure the database default is used when, and only when, appropriate. See https://aka.ms/efcore-docs-default-values for more information. {"EventId":{"Id":20601,"Name":"Microsoft.EntityFrameworkCore.Model.Validation.BoolWithDefaultWarning"},"SourceContext":"Microsoft.EntityFrameworkCore.Model.Validation"}
+[2026-02-09 22:44:19.453 +02:00] [INF] Database migrations applied successfully {"SourceContext":"SimpleComplianceDemo.Infrastructure.Data.DatabaseSeeder"}
+[2026-02-09 22:44:19.454 +02:00] [INF] Starting database seeding... {"SourceContext":"SimpleComplianceDemo.Infrastructure.Data.DatabaseSeeder"}
+[2026-02-09 22:44:19.456 +02:00] [INF] Starting database seeding... {"SourceContext":"SimpleComplianceDemo.Infrastructure.Data.DatabaseSeeder"}
+[2026-02-09 22:44:19.606 +02:00] [INF] Database already seeded. Skipping. {"SourceContext":"SimpleComplianceDemo.Infrastructure.Data.DatabaseSeeder"}
+[2026-02-09 22:44:19.607 +02:00] [INF] Database seeding completed successfully {"SourceContext":"SimpleComplianceDemo.Infrastructure.Data.DatabaseSeeder"}
+[2026-02-09 22:44:19.610 +02:00] [INF] Simple Compliance Demo API started successfully {}
