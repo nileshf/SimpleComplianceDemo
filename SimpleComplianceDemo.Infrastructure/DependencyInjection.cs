@@ -69,6 +69,8 @@ public static class DependencyInjection
         services.AddScoped<IConfigurationService, ConfigurationService>();
         services.AddScoped<ITenantService, TenantService>();
         services.AddScoped<IVerificationService, VerificationService>();
+        services.AddScoped<ITokenService, TokenService>();
+        services.AddScoped<IPasswordHasher, PasswordHasher>();
 
         return services;
     }

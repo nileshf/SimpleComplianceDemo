@@ -2,6 +2,7 @@ using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using System.ComponentModel.DataAnnotations;
 using Swashbuckle.AspNetCore.Annotations;
+using SimpleComplianceDemo.Application.Commands.Auth;
 
 namespace SimpleComplianceDemo.Api.Controllers;
 
@@ -100,30 +101,48 @@ public class AuthController : ControllerBase
     {
         _logger.LogInformation("Login attempt for email: {Email}", request.Email);
 
-        // TODO: Implement authentication when AuthenticationService is available (Task 12.2)
-        // For now, return a placeholder response
-        _logger.LogWarning("Authentication service not yet implemented - returning placeholder response");
-
-        return Ok(new LoginResponse
+        try
         {
-            AccessToken = "TODO: Implement authentication service (Task 12.2)",
-            ExpiresIn = 900,
-            TokenType = "Bearer",
-            UserId = Guid.Empty,
-            Email = request.Email,
-            Role = "Agent",
-            TenantId = Guid.Empty
-        });
+            var command = new LoginCommand(request.Email, request.Password, request.TenantSubdomain);
+            var result = await _mediator.Send(command);
 
-        // TODO: Uncomment when authentication service is implemented
-        /*
-        var command = new LoginCommand(request.Email, request.Password);
-        var result = await _mediator.Send(command);
+            _logger.LogInformation("Login successful for email: {Email}", request.Email);
 
-        _logger.LogInformation("Login successful for email: {Email}", request.Email);
-
-        return Ok(result);
-        */
+            return Ok(new LoginResponse
+            {
+                AccessToken = result.AccessToken,
+                ExpiresIn = result.ExpiresIn,
+                TokenType = result.TokenType,
+                UserId = result.UserId,
+                Email = result.Email,
+                Role = result.Role,
+                TenantId = result.TenantId
+            });
+        }
+        catch (UnauthorizedAccessException ex)
+        {
+            _logger.LogWarning("Login failed for email: {Email} - {Reason}", request.Email, ex.Message);
+            return Unauthorized(new ProblemDetails
+            {
+                Type = "https://api.example.com/errors/unauthorized",
+                Title = "Authentication Failed",
+                Status = StatusCodes.Status401Unauthorized,
+                Detail = ex.Message,
+                Instance = HttpContext.Request.Path
+            });
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Unexpected error during login for email: {Email}", request.Email);
+            return StatusCode(StatusCodes.Status500InternalServerError, new ProblemDetails
+            {
+                Type = "https://api.example.com/errors/internal-server-error",
+                Title = "Internal Server Error",
+                Status = StatusCodes.Status500InternalServerError,
+                Detail = "An unexpected error occurred during authentication",
+                Instance = HttpContext.Request.Path
+            });
+        }
     }
 
     /// <summary>

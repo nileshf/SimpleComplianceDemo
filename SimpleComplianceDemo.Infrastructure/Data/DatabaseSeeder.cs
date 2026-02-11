@@ -188,7 +188,7 @@ public class DatabaseSeeder
                 Id = Guid.NewGuid(),
                 TenantId = tenant.Id,
                 Email = $"agent@{tenant.Subdomain}.demo",
-                PasswordHash = agentHash,
+                PasswordHash = $"{agentHash}:{agentSalt}", // Store as "hash:salt" format
                 Role = RoleType.Agent,
                 CreatedDate = DateTime.UtcNow
             };
@@ -204,7 +204,7 @@ public class DatabaseSeeder
                 Id = Guid.NewGuid(),
                 TenantId = tenant.Id,
                 Email = $"manager@{tenant.Subdomain}.demo",
-                PasswordHash = managerHash,
+                PasswordHash = $"{managerHash}:{managerSalt}", // Store as "hash:salt" format
                 Role = RoleType.Manager,
                 CreatedDate = DateTime.UtcNow
             };

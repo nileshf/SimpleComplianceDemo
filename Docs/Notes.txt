@@ -1,0 +1,152 @@
+cd  Projects\Demo\SimpleComplianceDemo
+dotnet build
+
+
+dotnet run  --project SimpleComplianceDemo.Api
+Start-Sleep -Seconds 10
+
+
+
+git status
+git add .
+git commit -m "feat: Add SimpleComplianceDemo with CI/CD workflows
+
+- Add GitHub Actions workflows for CI/CD
+- Add PR validation workflow
+- Add deployment workflows (dev, staging, production)
+- Add project structure and initial implementation
+- Add specs and steering files
+- Add Git setup documentation
+- Fix Git hook to work with Windows PowerShell"
+
+to ignore errors
+git commit --no-verify -m "feat: Add SimpleComplianceDemo with CI/CD workflows
+>>
+>> - Add GitHub Actions workflows for CI/CD
+>> - Add PR validation workflow
+>> - Add deployment workflows (dev, staging, production)
+>> - Add project structure and initial implementation
+>> - Add specs and steering files
+>> - Add Git setup documentation
+>> - Fix Git hook to work with Windows PowerShell"
+
+gh repo create SimpleComplianceDemo --public --description "Simple Compliance Demo - WealthAndFiduciary Business Unit"
+git branch -M main
+git remote add origin https://github.com/nileshf/SimpleComplianceDemo.git
+git push -u origin test/cicd-verification
+
+
+# 1) Get the latest from origin without changing your working tree
+git fetch origin
+
+# 2) Rebase your local commits on top of the updated remote main
+git pull --rebase origin main
+
+# If there are conflicts, fix them in your editor, then:
+git add <file(s)-you-fixed>
+git rebase --continue   # repeat until done
+
+# 3) Push your now-up-to-date branch
+git push origin main
+
+
+
+git config --global user.name "nileshf"
+git config --global user.email "nileshf@gmail.com"
+
+gh auth login
+gh auth status
+
+$env:JIRA_BASE_URL="https://nileshf.atlassian.net"
+$env:JIRA_USER_EMAIL="nileshf@gmail.com"
+$env:JIRA_API_TOKEN="ATATT3xFfGF0zTcJSuhBxoQp44vsAoiH-bl6sd4CYS8F8ag5lb6VNU4ZRyPaOsofdIb0JGQhVEd1NjY780JhijIPDHXbQzdg3xtvzGF1Utyw9-prqZaY8sPQOwl_FW6NTpJ-bDCSxGyvJtvGHjD5bt9dqj9T7rmx9oqTfRwDzN7PorKj29-avB4=F2E69807"
+
+
+$env:CONFLUENCE_URL="https://nileshf.atlassian.net/wiki"
+$env:CONFLUENCE_USERNAME="nileshf@gmail.com"
+$env:CONFLUENCE_API_TOKEN="ATATT3xFfGF0sT7J-JU64S0IpzNUyuJVsSDIh5MqnnvjXWbtwSkO93QF_UhtWJoD9aTrLJ6TLzaNIX9R9FX2vEsV9NQiqMxabwjibFuYkmx9bM_3zOjwB4M8Z37WYKs-qjCHBytvKOlXKBJI3NAwOgKRR86q5eeVeQAdqo2ZB576_QgBVsPWH9Q=02CE236F"
+
+$base64AuthInfo = [Convert]::ToBase64String([Text.Encoding]::ASCII.GetBytes("${env:JIRA_USER_EMAIL}:${env:JIRA_API_TOKEN}"))
+$response = Invoke-RestMethod -Uri "$env:JIRA_BASE_URL/jira/software/projects/DEMO/boards/102" -Headers @{Authorization = "Basic $base64AuthInfo"}
+Write-Host "`n✅ Available Issue Types for project DEMO:" -ForegroundColor Green
+
+
+.\Create-JiraIssue.ps1 -DiscoverProjects
+.\Create-JiraIssue.ps1 -DiscoverIssueTypes -ProjectKey DEMO
+.\Create-JiraIssue.ps1 -Interactive
+Project: Press Enter (uses DEMO) or type DEMO, SBSAMONO, or WEALTHFID
+Issue type: Type Task (not "software"!)
+Summary: "Test issue from PowerShell"
+Description: Press Enter to skip or add details
+
+
+
+
+
+
+.\Setup-JiraEnvironment.ps1
+.\List-JiraProjects.ps1
+.\Create-JiraIssue.ps1 -DiscoverIssueTypes -ProjectKey DEMO
+.\Create-JiraIssue.ps1 -Interactive
+OR
+ .\Create-JiraIssue.ps1 -ProjectKey <KEY> -Summary 'Issue title' -IssueType Task
+ 
+ 
+ 
+ 
+
+
+
+
+# Save script
+#!/bin/bash
+curl -X POST \
+  -H "Content-Type: application/json" \
+  -u "$JIRA_USER_EMAIL:$JIRA_API_TOKEN" \
+  -d '{
+    "fields": {
+      "project": {"key": "DEMO"},
+      "summary": "Add email validation to entity creation",
+      "description": "Enhance entity creation to validate email format before saving",
+      "issuetype": {"name": "Story"}
+    }
+  }' \
+  "$JIRA_BASE_URL/rest/api/3/issue"
+
+# Response will include issue key (e.g., DEMO-101)
+'@ | Set-Content script.sh
+# Run script in WSL
+sh script.sh
+
+First, Let's Find Your Available Issue Types
+# Set your credentials
+$env:JIRA_BASE_URL = "https://your-domain.atlassian.net"
+$env:JIRA_USER_EMAIL = "your.email@example.com"
+$env:JIRA_API_TOKEN = "your-jira-api-token"
+
+# Create auth header
+$base64AuthInfo = [Convert]::ToBase64String([Text.Encoding]::ASCII.GetBytes("${env:JIRA_USER_EMAIL}:${env:JIRA_API_TOKEN}"))
+
+# Get issue types for your project
+$response = Invoke-RestMethod -Uri "$env:JIRA_BASE_URL/jira/software/projects/DEMO/boards/102" -Headers @{Authorization = "Basic $base64AuthInfo"}
+
+
+
+# Display available issue types
+Write-Host "`n✅ Available Issue Types for project DEMO:" -ForegroundColor Green
+$response.issueTypes | ForEach-Object {Write-Host "  - $($_.name) (id: $($_.id))" -ForegroundColor Cyan}
+🛠️ Fixed Option 2: Using curl.exe with Correct Issue Type
+Once you know your issue types, use one of these:
+
+If your project uses "Task" instead of "Story":
+curl.exe -X POST `
+  -H "Content-Type: application/json" `
+  -u "${env:JIRA_USER_EMAIL}:${env:JIRA_API_TOKEN}" `
+  -d '{\"fields\": {\"project\": {\"key\": \"DEMO\"},\"summary\": \"Add email validation to entity creation\",\"description\": \"Enhance entity creation to validate email format before saving\",\"issuetype\": {\"name\": \"Task\"}}}' `
+  "$env:JIRA_BASE_URL/rest/api/3/issue"
+If your project uses "Bug":
+curl.exe -X POST `
+  -H "Content-Type: application/json" `
+  -u "${env:JIRA_USER_EMAIL}:${env:JIRA_API_TOKEN}" `
+  -d '{\"fields\": {\"project\": {\"key\": \"DEMO\"},\"summary\": \"Add email validation to entity creation\",\"description\": \"Enhance entity creation to validate email format before saving\",\"issuetype\": {\"name\": \"Bug\"}}}' `
+  "$env:JIRA_BASE_URL/rest/api/3/issue"

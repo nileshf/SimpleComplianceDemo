@@ -191,11 +191,11 @@ C:\Projects\Demo\SimpleComplianceDemo\SimpleComplianceDemo.Api\bin\Debug\net9.0\
 C:\Projects\Demo\SimpleComplianceDemo\SimpleComplianceDemo.Api\bin\Debug\net9.0\Swashbuckle.AspNetCore.Filters.dll
 C:\Projects\Demo\SimpleComplianceDemo\SimpleComplianceDemo.Api\bin\Debug\net9.0\Swashbuckle.AspNetCore.Filters.Abstractions.dll
 C:\Projects\Demo\SimpleComplianceDemo\SimpleComplianceDemo.Api\obj\Debug\net9.0\SimpleComplianceDemo.Api.xml
-C:\Demo\SimpleComplianceDemo\SimpleComplianceDemo.Api\bin\Debug\net9.0\SimpleComplianceDemo.Api.staticwebassets.endpoints.json
 C:\Demo\SimpleComplianceDemo\SimpleComplianceDemo.Api\bin\Debug\net9.0\appsettings.Development.json
 C:\Demo\SimpleComplianceDemo\SimpleComplianceDemo.Api\bin\Debug\net9.0\appsettings.json
 C:\Demo\SimpleComplianceDemo\SimpleComplianceDemo.Api\bin\Debug\net9.0\appsettings.Production.json
 C:\Demo\SimpleComplianceDemo\SimpleComplianceDemo.Api\bin\Debug\net9.0\appsettings.Staging.json
+C:\Demo\SimpleComplianceDemo\SimpleComplianceDemo.Api\bin\Debug\net9.0\SimpleComplianceDemo.Api.staticwebassets.endpoints.json
 C:\Demo\SimpleComplianceDemo\SimpleComplianceDemo.Api\bin\Debug\net9.0\SimpleComplianceDemo.Api.exe
 C:\Demo\SimpleComplianceDemo\SimpleComplianceDemo.Api\bin\Debug\net9.0\SimpleComplianceDemo.Api.deps.json
 C:\Demo\SimpleComplianceDemo\SimpleComplianceDemo.Api\bin\Debug\net9.0\SimpleComplianceDemo.Api.runtimeconfig.json

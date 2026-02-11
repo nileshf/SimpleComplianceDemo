@@ -10,6 +10,10 @@ post {
   auth: bearer
 }
 
+headers {
+  X-Tenant-Subdomain: rica
+}
+
 auth:bearer {
   token: {{accessToken}}
 }
@@ -18,6 +22,10 @@ body:json {
   {
     "comments": "Approved after review. All documentation verified."
   }
+}
+
+vars:pre-request {
+  pendingEntityId: 7a20c650-5ac1-46f1-b3da-3f9a07a35a77
 }
 
 assert {

@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "UpbdmQ/IYYA=",
+  "dgSpecHash": "ciSCsdi+7t8=",
   "success": true,
-  "projectFilePath": "C:\\Demo\\SimpleComplianceDemo\\SimpleComplianceDemo.UnitTests\\SimpleComplianceDemo.UnitTests.csproj",
+  "projectFilePath": "c:\\Demo\\SimpleComplianceDemo\\SimpleComplianceDemo.UnitTests\\SimpleComplianceDemo.UnitTests.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\A243450\\.nuget\\packages\\azure.core\\1.38.0\\azure.core.1.38.0.nupkg.sha512",
     "C:\\Users\\A243450\\.nuget\\packages\\azure.identity\\1.11.4\\azure.identity.1.11.4.nupkg.sha512",

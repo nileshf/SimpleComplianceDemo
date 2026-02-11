@@ -10,10 +10,14 @@ post {
   auth: none
 }
 
+headers {
+  X-Tenant-Subdomain: rica
+}
+
 body:json {
   {
-    "email": "agent@{{tenantSubdomain}}.demo",
-    "password": "Agent123!",
+    "email": "admin@example.com",
+    "password": "Admin@123456"
     "tenantSubdomain": "{{tenantSubdomain}}"
   }
 }

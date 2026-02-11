@@ -1,0 +1,16 @@
+C:\Demo\SimpleComplianceDemo\SimpleComplianceDemo.Application\bin\Release\net9.0\SimpleComplianceDemo.Application.deps.json
+C:\Demo\SimpleComplianceDemo\SimpleComplianceDemo.Application\bin\Release\net9.0\SimpleComplianceDemo.Application.dll
+C:\Demo\SimpleComplianceDemo\SimpleComplianceDemo.Application\bin\Release\net9.0\SimpleComplianceDemo.Application.pdb
+C:\Demo\SimpleComplianceDemo\SimpleComplianceDemo.Application\bin\Release\net9.0\SimpleComplianceDemo.Domain.dll
+C:\Demo\SimpleComplianceDemo\SimpleComplianceDemo.Application\bin\Release\net9.0\SimpleComplianceDemo.Domain.pdb
+C:\Demo\SimpleComplianceDemo\SimpleComplianceDemo.Application\obj\Release\net9.0\SimpleComplianceDemo.Application.csproj.AssemblyReference.cache
+C:\Demo\SimpleComplianceDemo\SimpleComplianceDemo.Application\obj\Release\net9.0\SimpleComplianceDemo.Application.GeneratedMSBuildEditorConfig.editorconfig
+C:\Demo\SimpleComplianceDemo\SimpleComplianceDemo.Application\obj\Release\net9.0\SimpleComplianceDemo.Application.AssemblyInfoInputs.cache
+C:\Demo\SimpleComplianceDemo\SimpleComplianceDemo.Application\obj\Release\net9.0\SimpleComplianceDemo.Application.AssemblyInfo.cs
+C:\Demo\SimpleComplianceDemo\SimpleComplianceDemo.Application\obj\Release\net9.0\SimpleComplianceDemo.Application.csproj.CoreCompileInputs.cache
+C:\Demo\SimpleComplianceDemo\SimpleComplianceDemo.Application\obj\Release\net9.0\SimpleComplianceDemo.Application.sourcelink.json
+C:\Demo\SimpleComplianceDemo\SimpleComplianceDemo.Application\obj\Release\net9.0\SimpleCo.C30B9C34.Up2Date
+C:\Demo\SimpleComplianceDemo\SimpleComplianceDemo.Application\obj\Release\net9.0\SimpleComplianceDemo.Application.dll
+C:\Demo\SimpleComplianceDemo\SimpleComplianceDemo.Application\obj\Release\net9.0\refint\SimpleComplianceDemo.Application.dll
+C:\Demo\SimpleComplianceDemo\SimpleComplianceDemo.Application\obj\Release\net9.0\SimpleComplianceDemo.Application.pdb
+C:\Demo\SimpleComplianceDemo\SimpleComplianceDemo.Application\obj\Release\net9.0\ref\SimpleComplianceDemo.Application.dll

@@ -10,17 +10,21 @@ post {
   auth: bearer
 }
 
+headers {
+  X-Tenant-Subdomain: rica
+}
+
 auth:bearer {
   token: {{accessToken}}
 }
 
 body:json {
   {
-    "name": "John Doe",
-    "identificationNumber": "8001015009087",
-    "email": "john.doe@example.com",
-    "phoneNumber": "+27821234567",
-    "transactionValue": 7500.00
+    "name": "Test Entity",
+    "identificationNumber": "ID123456",
+    "email": "test@example.com",
+    "phoneNumber": "+1234567890",
+    "transactionValue": 5000.00
   }
 }
 

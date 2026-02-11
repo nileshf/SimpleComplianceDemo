@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Demo\\SimpleComplianceDemo\\.kiro\\specs\\task-jira-sync\\tests\\E2E\\E2E.Workflow.Tests.csproj": {}
+    "c:\\Demo\\SimpleComplianceDemo\\.kiro\\specs\\task-jira-sync\\tests\\E2E\\E2E.Workflow.Tests.csproj": {}
   },
   "projects": {
-    "C:\\Demo\\SimpleComplianceDemo\\.kiro\\specs\\task-jira-sync\\tests\\E2E\\E2E.Workflow.Tests.csproj": {
+    "c:\\Demo\\SimpleComplianceDemo\\.kiro\\specs\\task-jira-sync\\tests\\E2E\\E2E.Workflow.Tests.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Demo\\SimpleComplianceDemo\\.kiro\\specs\\task-jira-sync\\tests\\E2E\\E2E.Workflow.Tests.csproj",
+        "projectUniqueName": "c:\\Demo\\SimpleComplianceDemo\\.kiro\\specs\\task-jira-sync\\tests\\E2E\\E2E.Workflow.Tests.csproj",
         "projectName": "E2E.Workflow.Tests",
-        "projectPath": "C:\\Demo\\SimpleComplianceDemo\\.kiro\\specs\\task-jira-sync\\tests\\E2E\\E2E.Workflow.Tests.csproj",
+        "projectPath": "c:\\Demo\\SimpleComplianceDemo\\.kiro\\specs\\task-jira-sync\\tests\\E2E\\E2E.Workflow.Tests.csproj",
         "packagesPath": "C:\\Users\\A243450\\.nuget\\packages\\",
-        "outputPath": "C:\\Demo\\SimpleComplianceDemo\\.kiro\\specs\\task-jira-sync\\tests\\E2E\\obj\\",
+        "outputPath": "c:\\Demo\\SimpleComplianceDemo\\.kiro\\specs\\task-jira-sync\\tests\\E2E\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

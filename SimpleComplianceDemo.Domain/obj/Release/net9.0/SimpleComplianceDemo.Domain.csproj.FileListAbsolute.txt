@@ -1,0 +1,13 @@
+C:\Demo\SimpleComplianceDemo\SimpleComplianceDemo.Domain\bin\Release\net9.0\SimpleComplianceDemo.Domain.deps.json
+C:\Demo\SimpleComplianceDemo\SimpleComplianceDemo.Domain\bin\Release\net9.0\SimpleComplianceDemo.Domain.dll
+C:\Demo\SimpleComplianceDemo\SimpleComplianceDemo.Domain\bin\Release\net9.0\SimpleComplianceDemo.Domain.pdb
+C:\Demo\SimpleComplianceDemo\SimpleComplianceDemo.Domain\obj\Release\net9.0\SimpleComplianceDemo.Domain.csproj.AssemblyReference.cache
+C:\Demo\SimpleComplianceDemo\SimpleComplianceDemo.Domain\obj\Release\net9.0\SimpleComplianceDemo.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Demo\SimpleComplianceDemo\SimpleComplianceDemo.Domain\obj\Release\net9.0\SimpleComplianceDemo.Domain.AssemblyInfoInputs.cache
+C:\Demo\SimpleComplianceDemo\SimpleComplianceDemo.Domain\obj\Release\net9.0\SimpleComplianceDemo.Domain.AssemblyInfo.cs
+C:\Demo\SimpleComplianceDemo\SimpleComplianceDemo.Domain\obj\Release\net9.0\SimpleComplianceDemo.Domain.csproj.CoreCompileInputs.cache
+C:\Demo\SimpleComplianceDemo\SimpleComplianceDemo.Domain\obj\Release\net9.0\SimpleComplianceDemo.Domain.sourcelink.json
+C:\Demo\SimpleComplianceDemo\SimpleComplianceDemo.Domain\obj\Release\net9.0\SimpleComplianceDemo.Domain.dll
+C:\Demo\SimpleComplianceDemo\SimpleComplianceDemo.Domain\obj\Release\net9.0\refint\SimpleComplianceDemo.Domain.dll
+C:\Demo\SimpleComplianceDemo\SimpleComplianceDemo.Domain\obj\Release\net9.0\SimpleComplianceDemo.Domain.pdb
+C:\Demo\SimpleComplianceDemo\SimpleComplianceDemo.Domain\obj\Release\net9.0\ref\SimpleComplianceDemo.Domain.dll

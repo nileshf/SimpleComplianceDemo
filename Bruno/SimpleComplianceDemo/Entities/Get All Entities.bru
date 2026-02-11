@@ -10,14 +10,18 @@ get {
   auth: bearer
 }
 
-auth:bearer {
-  token: {{accessToken}}
-}
-
 params:query {
   pageNumber: 1
   pageSize: 10
   ~status: Draft
+}
+
+headers {
+  X-Tenant-Subdomain: rica
+}
+
+auth:bearer {
+  token: {{accessToken}}
 }
 
 assert {

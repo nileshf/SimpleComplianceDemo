@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "km6IhByTpck=",
+  "dgSpecHash": "aFiO5zCAUCQ=",
   "success": true,
-  "projectFilePath": "C:\\Projects\\Demo\\SimpleComplianceDemo\\SimpleComplianceDemo.Domain.Tests\\SimpleComplianceDemo.Domain.Tests.csproj",
+  "projectFilePath": "c:\\Demo\\SimpleComplianceDemo\\SimpleComplianceDemo.Domain.Tests\\SimpleComplianceDemo.Domain.Tests.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\A243450\\.nuget\\packages\\coverlet.collector\\6.0.4\\coverlet.collector.6.0.4.nupkg.sha512",
     "C:\\Users\\A243450\\.nuget\\packages\\fluentassertions\\8.8.0\\fluentassertions.8.8.0.nupkg.sha512",

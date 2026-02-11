@@ -10,6 +10,10 @@ post {
   auth: bearer
 }
 
+headers {
+  X-Tenant-Subdomain: rica
+}
+
 auth:bearer {
   token: {{accessToken}}
 }
@@ -18,6 +22,10 @@ body:json {
   {
     "comments": "Rejected due to incomplete documentation. Please provide additional verification documents."
   }
+}
+
+vars:pre-request {
+  pendingEntityId: d0ff60cb-79c5-49eb-9716-90bffdd0f52f
 }
 
 assert {
