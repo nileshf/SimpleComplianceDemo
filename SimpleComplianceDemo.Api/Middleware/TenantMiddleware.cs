@@ -114,6 +114,7 @@ public class TenantMiddleware
     /// Extraction order:
     /// 1. Subdomain from host (e.g., "telecom" from "telecom.example.com")
     /// 2. X-Tenant-Subdomain header
+    /// 3. For login endpoint: tenantSubdomain from request body
     /// </remarks>
     private string? ExtractTenantIdentifier(HttpContext context)
     {
@@ -137,6 +138,37 @@ public class TenantMiddleware
             {
                 _logger.LogDebug("Extracted tenant identifier from X-Tenant-Subdomain header: {Subdomain}", subdomain);
                 return subdomain;
+            }
+        }
+
+        // For login endpoint, try to extract from request body
+        if (context.Request.Path.StartsWithSegments("/api/v1/Auth/login", StringComparison.OrdinalIgnoreCase) ||
+            context.Request.Path.StartsWithSegments("/api/v1/auth/login", StringComparison.OrdinalIgnoreCase))
+        {
+            // Enable buffering so we can read the body multiple times
+            context.Request.EnableBuffering();
+
+            try
+            {
+                using var reader = new StreamReader(context.Request.Body, leaveOpen: true);
+                var body = reader.ReadToEndAsync().Result;
+                context.Request.Body.Position = 0; // Reset position for next middleware
+
+                // Try to parse JSON and extract tenantSubdomain
+                var jsonDoc = System.Text.Json.JsonDocument.Parse(body);
+                if (jsonDoc.RootElement.TryGetProperty("tenantSubdomain", out var tenantProp))
+                {
+                    var subdomain = tenantProp.GetString();
+                    if (!string.IsNullOrWhiteSpace(subdomain))
+                    {
+                        _logger.LogDebug("Extracted tenant identifier from login request body: {Subdomain}", subdomain);
+                        return subdomain;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                _logger.LogWarning(ex, "Failed to extract tenant from login request body");
             }
         }
 

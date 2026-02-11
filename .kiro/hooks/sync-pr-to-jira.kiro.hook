@@ -1,0 +1,13 @@
+{
+  "enabled": true,
+  "name": "Sync PR to Jira",
+  "description": "When a PR is created on GitHub, extract the Jira key from the branch name and transition the Jira issue to 'In Review'. Also update tasks.md status to In Progress.",
+  "version": "1",
+  "when": {
+    "type": "userTriggered"
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "A PR has been created on GitHub. Extract the Jira key from the branch name (format: feature/JIRA-KEY-description). Use MCP Jira tools to transition the issue to 'In Review' and add a comment with the PR link. Update tasks.md to change the task status from [ ] to [-] for the matching Jira key.\""
+  }
+}

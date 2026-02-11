@@ -1,0 +1,13 @@
+{
+    "name": "Kiro AI Code Review",
+    "version": "1.0.0",
+    "description": "Kiro reviews code changes for quality, security, and best practices",
+    "when": {
+        "type": "preToolUse",
+        "toolTypes": "write"
+    },
+    "then": {
+        "type": "askAgent",
+        "prompt": "Review the code changes for:\n\n1. **Architecture Compliance**\n   - Clean Architecture layers respected?\n   - SOLID principles followed?\n   - Dependencies point inward?\n\n2. **Code Quality**\n   - Readable and maintainable?\n   - Proper error handling?\n   - Appropriate logging?\n   - No code duplication?\n\n3. **Security**\n   - Input validation present?\n   - No SQL injection risks?\n   - PII properly encrypted?\n   - Authentication/authorization correct?\n\n4. **Testing**\n   - Unit tests present?\n   - Test coverage adequate (80%+)?\n   - Edge cases covered?\n   - Tests are isolated?\n\n5. **Documentation**\n   - XML docs on public members?\n   - Complex logic explained?\n   - Breaking changes documented?\n\nProvide specific line numbers and actionable feedback. Be concise but thorough."
+    }
+}

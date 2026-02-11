@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Projects\\Demo\\SimpleComplianceDemo\\SimpleComplianceDemo.UnitTests\\SimpleComplianceDemo.UnitTests.csproj": {}
+    "C:\\Demo\\SimpleComplianceDemo\\SimpleComplianceDemo.UnitTests\\SimpleComplianceDemo.UnitTests.csproj": {}
   },
   "projects": {
-    "C:\\Projects\\Demo\\SimpleComplianceDemo\\SimpleComplianceDemo.Application\\SimpleComplianceDemo.Application.csproj": {
+    "C:\\Demo\\SimpleComplianceDemo\\SimpleComplianceDemo.Application\\SimpleComplianceDemo.Application.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Projects\\Demo\\SimpleComplianceDemo\\SimpleComplianceDemo.Application\\SimpleComplianceDemo.Application.csproj",
+        "projectUniqueName": "C:\\Demo\\SimpleComplianceDemo\\SimpleComplianceDemo.Application\\SimpleComplianceDemo.Application.csproj",
         "projectName": "SimpleComplianceDemo.Application",
-        "projectPath": "C:\\Projects\\Demo\\SimpleComplianceDemo\\SimpleComplianceDemo.Application\\SimpleComplianceDemo.Application.csproj",
+        "projectPath": "C:\\Demo\\SimpleComplianceDemo\\SimpleComplianceDemo.Application\\SimpleComplianceDemo.Application.csproj",
         "packagesPath": "C:\\Users\\A243450\\.nuget\\packages\\",
-        "outputPath": "C:\\Projects\\Demo\\SimpleComplianceDemo\\SimpleComplianceDemo.Application\\obj\\",
+        "outputPath": "C:\\Demo\\SimpleComplianceDemo\\SimpleComplianceDemo.Application\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -33,8 +33,8 @@
           "net9.0": {
             "targetAlias": "net9.0",
             "projectReferences": {
-              "C:\\Projects\\Demo\\SimpleComplianceDemo\\SimpleComplianceDemo.Domain\\SimpleComplianceDemo.Domain.csproj": {
-                "projectPath": "C:\\Projects\\Demo\\SimpleComplianceDemo\\SimpleComplianceDemo.Domain\\SimpleComplianceDemo.Domain.csproj"
+              "C:\\Demo\\SimpleComplianceDemo\\SimpleComplianceDemo.Domain\\SimpleComplianceDemo.Domain.csproj": {
+                "projectPath": "C:\\Demo\\SimpleComplianceDemo\\SimpleComplianceDemo.Domain\\SimpleComplianceDemo.Domain.csproj"
               }
             }
           }
@@ -66,6 +66,10 @@
             "MediatR": {
               "target": "Package",
               "version": "[12.4.1, )"
+            },
+            "Swashbuckle.AspNetCore.Annotations": {
+              "target": "Package",
+              "version": "[6.5.0, )"
             }
           },
           "imports": [
@@ -88,14 +92,14 @@
         }
       }
     },
-    "C:\\Projects\\Demo\\SimpleComplianceDemo\\SimpleComplianceDemo.Domain\\SimpleComplianceDemo.Domain.csproj": {
+    "C:\\Demo\\SimpleComplianceDemo\\SimpleComplianceDemo.Domain\\SimpleComplianceDemo.Domain.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Projects\\Demo\\SimpleComplianceDemo\\SimpleComplianceDemo.Domain\\SimpleComplianceDemo.Domain.csproj",
+        "projectUniqueName": "C:\\Demo\\SimpleComplianceDemo\\SimpleComplianceDemo.Domain\\SimpleComplianceDemo.Domain.csproj",
         "projectName": "SimpleComplianceDemo.Domain",
-        "projectPath": "C:\\Projects\\Demo\\SimpleComplianceDemo\\SimpleComplianceDemo.Domain\\SimpleComplianceDemo.Domain.csproj",
+        "projectPath": "C:\\Demo\\SimpleComplianceDemo\\SimpleComplianceDemo.Domain\\SimpleComplianceDemo.Domain.csproj",
         "packagesPath": "C:\\Users\\A243450\\.nuget\\packages\\",
-        "outputPath": "C:\\Projects\\Demo\\SimpleComplianceDemo\\SimpleComplianceDemo.Domain\\obj\\",
+        "outputPath": "C:\\Demo\\SimpleComplianceDemo\\SimpleComplianceDemo.Domain\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -160,14 +164,14 @@
         }
       }
     },
-    "C:\\Projects\\Demo\\SimpleComplianceDemo\\SimpleComplianceDemo.Infrastructure\\SimpleComplianceDemo.Infrastructure.csproj": {
+    "C:\\Demo\\SimpleComplianceDemo\\SimpleComplianceDemo.Infrastructure\\SimpleComplianceDemo.Infrastructure.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Projects\\Demo\\SimpleComplianceDemo\\SimpleComplianceDemo.Infrastructure\\SimpleComplianceDemo.Infrastructure.csproj",
+        "projectUniqueName": "C:\\Demo\\SimpleComplianceDemo\\SimpleComplianceDemo.Infrastructure\\SimpleComplianceDemo.Infrastructure.csproj",
         "projectName": "SimpleComplianceDemo.Infrastructure",
-        "projectPath": "C:\\Projects\\Demo\\SimpleComplianceDemo\\SimpleComplianceDemo.Infrastructure\\SimpleComplianceDemo.Infrastructure.csproj",
+        "projectPath": "C:\\Demo\\SimpleComplianceDemo\\SimpleComplianceDemo.Infrastructure\\SimpleComplianceDemo.Infrastructure.csproj",
         "packagesPath": "C:\\Users\\A243450\\.nuget\\packages\\",
-        "outputPath": "C:\\Projects\\Demo\\SimpleComplianceDemo\\SimpleComplianceDemo.Infrastructure\\obj\\",
+        "outputPath": "C:\\Demo\\SimpleComplianceDemo\\SimpleComplianceDemo.Infrastructure\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -189,11 +193,11 @@
           "net9.0": {
             "targetAlias": "net9.0",
             "projectReferences": {
-              "C:\\Projects\\Demo\\SimpleComplianceDemo\\SimpleComplianceDemo.Application\\SimpleComplianceDemo.Application.csproj": {
-                "projectPath": "C:\\Projects\\Demo\\SimpleComplianceDemo\\SimpleComplianceDemo.Application\\SimpleComplianceDemo.Application.csproj"
+              "C:\\Demo\\SimpleComplianceDemo\\SimpleComplianceDemo.Application\\SimpleComplianceDemo.Application.csproj": {
+                "projectPath": "C:\\Demo\\SimpleComplianceDemo\\SimpleComplianceDemo.Application\\SimpleComplianceDemo.Application.csproj"
               },
-              "C:\\Projects\\Demo\\SimpleComplianceDemo\\SimpleComplianceDemo.Domain\\SimpleComplianceDemo.Domain.csproj": {
-                "projectPath": "C:\\Projects\\Demo\\SimpleComplianceDemo\\SimpleComplianceDemo.Domain\\SimpleComplianceDemo.Domain.csproj"
+              "C:\\Demo\\SimpleComplianceDemo\\SimpleComplianceDemo.Domain\\SimpleComplianceDemo.Domain.csproj": {
+                "projectPath": "C:\\Demo\\SimpleComplianceDemo\\SimpleComplianceDemo.Domain\\SimpleComplianceDemo.Domain.csproj"
               }
             }
           }
@@ -265,14 +269,14 @@
         }
       }
     },
-    "C:\\Projects\\Demo\\SimpleComplianceDemo\\SimpleComplianceDemo.UnitTests\\SimpleComplianceDemo.UnitTests.csproj": {
+    "C:\\Demo\\SimpleComplianceDemo\\SimpleComplianceDemo.UnitTests\\SimpleComplianceDemo.UnitTests.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Projects\\Demo\\SimpleComplianceDemo\\SimpleComplianceDemo.UnitTests\\SimpleComplianceDemo.UnitTests.csproj",
+        "projectUniqueName": "C:\\Demo\\SimpleComplianceDemo\\SimpleComplianceDemo.UnitTests\\SimpleComplianceDemo.UnitTests.csproj",
         "projectName": "SimpleComplianceDemo.UnitTests",
-        "projectPath": "C:\\Projects\\Demo\\SimpleComplianceDemo\\SimpleComplianceDemo.UnitTests\\SimpleComplianceDemo.UnitTests.csproj",
+        "projectPath": "C:\\Demo\\SimpleComplianceDemo\\SimpleComplianceDemo.UnitTests\\SimpleComplianceDemo.UnitTests.csproj",
         "packagesPath": "C:\\Users\\A243450\\.nuget\\packages\\",
-        "outputPath": "C:\\Projects\\Demo\\SimpleComplianceDemo\\SimpleComplianceDemo.UnitTests\\obj\\",
+        "outputPath": "C:\\Demo\\SimpleComplianceDemo\\SimpleComplianceDemo.UnitTests\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -294,14 +298,14 @@
           "net9.0": {
             "targetAlias": "net9.0",
             "projectReferences": {
-              "C:\\Projects\\Demo\\SimpleComplianceDemo\\SimpleComplianceDemo.Application\\SimpleComplianceDemo.Application.csproj": {
-                "projectPath": "C:\\Projects\\Demo\\SimpleComplianceDemo\\SimpleComplianceDemo.Application\\SimpleComplianceDemo.Application.csproj"
+              "C:\\Demo\\SimpleComplianceDemo\\SimpleComplianceDemo.Application\\SimpleComplianceDemo.Application.csproj": {
+                "projectPath": "C:\\Demo\\SimpleComplianceDemo\\SimpleComplianceDemo.Application\\SimpleComplianceDemo.Application.csproj"
               },
-              "C:\\Projects\\Demo\\SimpleComplianceDemo\\SimpleComplianceDemo.Domain\\SimpleComplianceDemo.Domain.csproj": {
-                "projectPath": "C:\\Projects\\Demo\\SimpleComplianceDemo\\SimpleComplianceDemo.Domain\\SimpleComplianceDemo.Domain.csproj"
+              "C:\\Demo\\SimpleComplianceDemo\\SimpleComplianceDemo.Domain\\SimpleComplianceDemo.Domain.csproj": {
+                "projectPath": "C:\\Demo\\SimpleComplianceDemo\\SimpleComplianceDemo.Domain\\SimpleComplianceDemo.Domain.csproj"
               },
-              "C:\\Projects\\Demo\\SimpleComplianceDemo\\SimpleComplianceDemo.Infrastructure\\SimpleComplianceDemo.Infrastructure.csproj": {
-                "projectPath": "C:\\Projects\\Demo\\SimpleComplianceDemo\\SimpleComplianceDemo.Infrastructure\\SimpleComplianceDemo.Infrastructure.csproj"
+              "C:\\Demo\\SimpleComplianceDemo\\SimpleComplianceDemo.Infrastructure\\SimpleComplianceDemo.Infrastructure.csproj": {
+                "projectPath": "C:\\Demo\\SimpleComplianceDemo\\SimpleComplianceDemo.Infrastructure\\SimpleComplianceDemo.Infrastructure.csproj"
               }
             }
           }

@@ -249,13 +249,19 @@
             <summary>
             User's email address
             </summary>
-            <example>agent@example.com</example>
+            <example>agent@rica.demo</example>
         </member>
         <member name="P:SimpleComplianceDemo.Api.Controllers.LoginRequest.Password">
             <summary>
             User's password
             </summary>
             <example>Agent123!</example>
+        </member>
+        <member name="P:SimpleComplianceDemo.Api.Controllers.LoginRequest.TenantSubdomain">
+            <summary>
+            Tenant subdomain
+            </summary>
+            <example>rica</example>
         </member>
         <member name="T:SimpleComplianceDemo.Api.Controllers.LoginResponse">
             <summary>
@@ -619,6 +625,15 @@
             Provides example data for RejectEntityRequest
             </summary>
         </member>
+        <member name="T:SimpleComplianceDemo.Api.Middleware.TenantHeaderOperationFilter">
+            <summary>
+            Swagger operation filter that adds X-Tenant-Subdomain header to all API endpoints
+            </summary>
+            <remarks>
+            This filter ensures that the X-Tenant-Subdomain header appears in Swagger UI
+            for all endpoints except the login endpoint (which doesn't require tenant context).
+            </remarks>
+        </member>
         <member name="T:SimpleComplianceDemo.Api.Middleware.GlobalExceptionMiddleware">
             <summary>
             Global exception handling middleware that converts exceptions to RFC 7807 Problem Details responses
@@ -708,6 +723,7 @@
             Extraction order:
             1. Subdomain from host (e.g., "telecom" from "telecom.example.com")
             2. X-Tenant-Subdomain header
+            3. For login endpoint: tenantSubdomain from request body
             </remarks>
         </member>
     </members>

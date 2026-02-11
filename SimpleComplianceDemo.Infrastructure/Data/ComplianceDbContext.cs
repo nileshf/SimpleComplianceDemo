@@ -98,30 +98,30 @@ public class ComplianceDbContext : DbContext
     /// 
     /// Filters are applied to all entities that inherit from BaseEntity.
     /// Tenants table is NOT filtered by TenantId (it contains all tenants).
+    /// 
+    /// IMPORTANT: The filter uses GetCurrentTenantId() which is evaluated at QUERY TIME,
+    /// not at model creation time. This allows the tenant context to be dynamic.
     /// </remarks>
     private void ApplyGlobalQueryFilters(ModelBuilder modelBuilder)
     {
-        var currentTenantId = GetCurrentTenantId();
-
         // Filter Entity by TenantId and IsDeleted
+        // Note: GetCurrentTenantId() is evaluated at query time, not model creation time
         modelBuilder.Entity<Entity>().HasQueryFilter(e =>
-            e.TenantId == currentTenantId && !e.IsDeleted);
+            e.TenantId == GetCurrentTenantId() && !e.IsDeleted);
 
         // Filter Approval by TenantId and IsDeleted
         modelBuilder.Entity<Approval>().HasQueryFilter(a =>
-            a.TenantId == currentTenantId && !a.IsDeleted);
+            a.TenantId == GetCurrentTenantId() && !a.IsDeleted);
 
         // Filter User by TenantId and IsDeleted
         modelBuilder.Entity<User>().HasQueryFilter(u =>
-            u.TenantId == currentTenantId && !u.IsDeleted);
+            u.TenantId == GetCurrentTenantId() && !u.IsDeleted);
 
         // Tenant table is NOT filtered by TenantId (it contains all tenants)
         // Only filter by IsDeleted
         modelBuilder.Entity<Tenant>().HasQueryFilter(t => !t.IsDeleted);
 
-        _logger.LogDebug(
-            "Global query filters applied for TenantId: {TenantId}",
-            currentTenantId);
+        _logger.LogDebug("Global query filters configured with dynamic tenant resolution");
     }
 
     /// <summary>

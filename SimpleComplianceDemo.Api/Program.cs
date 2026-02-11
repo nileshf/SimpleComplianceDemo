@@ -71,6 +71,9 @@ try
             }
         });
 
+        // Add X-Tenant-Subdomain header as a global parameter
+        options.OperationFilter<TenantHeaderOperationFilter>();
+
         // XML Comments
         var xmlFilename = $"{System.Reflection.Assembly.GetExecutingAssembly().GetName().Name}.xml";
         var xmlPath = System.IO.Path.Combine(AppContext.BaseDirectory, xmlFilename);

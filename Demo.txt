@@ -1,0 +1,25 @@
+SimpleComplianceDemo = ATATT3xFfGF0zTcJSuhBxoQp44vsAoiH-bl6sd4CYS8F8ag5lb6VNU4ZRyPaOsofdIb0JGQhVEd1NjY780JhijIPDHXbQzdg3xtvzGF1Utyw9-prqZaY8sPQOwl_FW6NTpJ-bDCSxGyvJtvGHjD5bt9dqj9T7rmx9oqTfRwDzN7PorKj29-avB4=F2E69807
+AITooling = ATATT3xFfGF0ixNcNsLLwf27znyczbfz2ijPevfb7UF0Slb7qETeIYi7q1J2yIsjj8hpQVZrr-YJdlGSHi1_OZGsufgf2E5LXEzek6stiDXePJBpLyOkBCKQA5neVK6pskqs5ttsUF-IYhbBRU2IP4Fucda-Xo3trVmEdqqek8G12A5-Qy0RErE=ADD0C33E
+
+
+# Navigate to SimpleComplianceDemo folder
+cd SimpleComplianceDemo
+
+# Create Jira ticket
+.\Create-JiraIssue.ps1 `
+    -ProjectKey "DEMO" `
+    -Summary "Add phone number validation to entity creation" `
+    -Description "Implement phone number format validation when creating entities. Should accept formats: (123) 456-7890, 123-456-7890, 1234567890" `
+    -IssueType "Task"
+	
+	
+pip install mlflow
+
+MLFLOW
+cd SimpleComplianceDemo
+python track-kiro-experiment.py
+http://127.0.0.1:500
+
+Demo-guide
+Follow the scenarios in SCENARIO-1-BASIC-WORKFLOW.md
+Explore the multi-tenant features in MULTI-TENANT-TESTING-GUIDE.md

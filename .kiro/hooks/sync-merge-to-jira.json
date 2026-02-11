@@ -1,0 +1,12 @@
+{
+    "name": "Sync Merge to Jira",
+    "version": "1.0.0",
+    "description": "Transition Jira issue to 'Done' when GitHub PR is merged. Updates task status to completed and creates Confluence entry.",
+    "when": {
+        "type": "userTriggered"
+    },
+    "then": {
+        "type": "askAgent",
+        "prompt": "A GitHub PR has been merged to main. Extract the JIRA key from the branch name using regex pattern [A-Z]+-\\d+. Get the issue details and available transitions. Transition the Jira issue to 'Done' status. Add a comment with the merge commit link. Update the corresponding task in tasks.md to status [x] (Completed). Search Confluence for 'Completed Features' page. Create a new Confluence entry with task details, links to Jira, PR, and commit. Verify all changes were successful."
+    }
+}

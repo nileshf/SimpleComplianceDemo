@@ -1,0 +1,12 @@
+{
+    "name": "Sync PR to Jira",
+    "version": "1.0.0",
+    "description": "Transition Jira issue to 'In Review' when GitHub PR is created. Extracts Jira key from branch name and updates task status.",
+    "when": {
+        "type": "userTriggered"
+    },
+    "then": {
+        "type": "askAgent",
+        "prompt": "A GitHub PR has been created. Extract the JIRA key from the branch name using regex pattern [A-Z]+-\\d+. Get the issue details and available transitions. Transition the Jira issue to 'In Review' status. Add a comment with the PR link. Update the corresponding task in tasks.md to status [-] (In Progress). Verify all changes were successful."
+    }
+}

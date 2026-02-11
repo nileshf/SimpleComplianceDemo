@@ -192,14 +192,14 @@ public class AuthController : ControllerBase
 /// </summary>
 [SwaggerSchema(
     Title = "Login Request",
-    Description = "Contains user credentials (email and password) for authentication"
+    Description = "Contains user credentials (email, password, and tenant subdomain) for authentication"
 )]
 public class LoginRequest
 {
     /// <summary>
     /// User's email address
     /// </summary>
-    /// <example>agent@example.com</example>
+    /// <example>agent@rica.demo</example>
     [Required(ErrorMessage = "Email is required")]
     [EmailAddress(ErrorMessage = "Invalid email format")]
     [StringLength(255, ErrorMessage = "Email cannot exceed 255 characters")]
@@ -214,6 +214,15 @@ public class LoginRequest
     [StringLength(100, MinimumLength = 8, ErrorMessage = "Password must be between 8 and 100 characters")]
     [SwaggerSchema("User's password (8-100 characters)", Nullable = false)]
     public string Password { get; set; } = string.Empty;
+
+    /// <summary>
+    /// Tenant subdomain
+    /// </summary>
+    /// <example>rica</example>
+    [Required(ErrorMessage = "Tenant subdomain is required")]
+    [StringLength(50, ErrorMessage = "Tenant subdomain cannot exceed 50 characters")]
+    [SwaggerSchema("Tenant subdomain (e.g., 'rica', 'fica', 'travel')", Nullable = false)]
+    public string TenantSubdomain { get; set; } = string.Empty;
 }
 
 /// <summary>

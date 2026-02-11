@@ -1,0 +1,13 @@
+{
+  "enabled": true,
+  "name": "Handle CI/CD Failure",
+  "description": "When CI/CD pipeline fails, detect the failure type, revert task status to In Progress, search Confluence for similar issues, and suggest fixes to the developer.",
+  "version": "1",
+  "when": {
+    "type": "userTriggered"
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "CI/CD pipeline has failed. Extract the failure type and error message from the CI/CD logs. Extract the Jira key from the branch name. Revert the task status in tasks.md back to [-] (In Progress). Use MCP Jira tools to transition the issue back to 'In Progress' and add a comment with the failure details. Search Confluence for similar issues using the failure type (e.g., 'Code Coverage Failures', 'Test Failures'). Retrieve the post-mortem page and extract the suggested fix. Provide the developer with a detailed fix suggestion including the historical context and step-by-step instructions.\""
+  }
+}

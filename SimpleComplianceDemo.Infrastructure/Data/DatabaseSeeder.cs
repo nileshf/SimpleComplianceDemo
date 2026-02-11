@@ -250,11 +250,20 @@ public class DatabaseSeeder
         var entities = new List<Entity>();
         var approvals = new List<Approval>();
 
+        // Get all users at once, ignoring query filters since we're seeding
+        var allUsers = await _context.Users.IgnoreQueryFilters().ToListAsync();
+
         foreach (var tenant in tenants)
         {
-            // Get agent and manager for this tenant
-            var agent = await _context.Users.FirstAsync(u => u.TenantId == tenant.Id && u.Role == RoleType.Agent);
-            var manager = await _context.Users.FirstAsync(u => u.TenantId == tenant.Id && u.Role == RoleType.Manager);
+            // Get agent and manager for this tenant from the in-memory list
+            var agent = allUsers.FirstOrDefault(u => u.TenantId == tenant.Id && u.Role == RoleType.Agent);
+            var manager = allUsers.FirstOrDefault(u => u.TenantId == tenant.Id && u.Role == RoleType.Manager);
+
+            if (agent == null || manager == null)
+            {
+                _logger.LogWarning("Could not find agent or manager for tenant {TenantId}. Skipping entity seeding for this tenant.", tenant.Id);
+                continue;
+            }
 
             // Create 3 sample entities in different statuses
             var sampleEntities = CreateSampleEntitiesForTenant(tenant, agent.Id, manager.Id);

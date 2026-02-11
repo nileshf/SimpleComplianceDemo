@@ -1,0 +1,756 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>E2E.Workflow.Tests</name>
+    </assembly>
+    <members>
+        <member name="T:TaskJiraSync.E2E.Tests.AuditTrailTests">
+            <summary>
+            End-to-end tests for complete audit trail verification
+            Verifies complete traceability from task creation through production deployment
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.AuditTrailTests.AuditTrail_CompleteFromTaskToProduction_FullyTraceable">
+            <summary>
+            Test: Complete audit trail from task to production
+            Verifies: Task → Jira → PR → Commit → Deployment
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.AuditTrailTests.AuditTrail_WithMultipleTasks_EachTaskHasIndependentTrail">
+            <summary>
+            Test: Audit trail with multiple tasks
+            Verifies each task has independent audit trail
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.AuditTrailTests.AuditTrail_WithStatusTransitions_AllChangesTracked">
+            <summary>
+            Test: Audit trail with status transitions
+            Verifies all status changes are tracked
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.AuditTrailTests.AuditTrail_WithFailureAndRecovery_AllEventsTracked">
+            <summary>
+            Test: Audit trail with failure and recovery
+            Verifies failure and recovery are tracked
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.AuditTrailTests.AuditTrail_Completeness_AllRequiredComponentsPresent">
+            <summary>
+            Test: Audit trail completeness
+            Verifies all required components are present
+            </summary>
+        </member>
+        <member name="T:TaskJiraSync.E2E.Tests.Builders.SpecBuilder">
+            <summary>
+            Fluent builder for creating test specs
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.Builders.SpecBuilder.WithName(System.String)">
+            <summary>
+            Set spec name
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.Builders.SpecBuilder.WithTask(System.String,System.String)">
+            <summary>
+            Add a task to the spec
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.Builders.SpecBuilder.WithTasks(System.ValueTuple{System.String,System.String}[])">
+            <summary>
+            Add multiple tasks to the spec
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.Builders.SpecBuilder.Build">
+            <summary>
+            Build the spec data
+            </summary>
+        </member>
+        <member name="T:TaskJiraSync.E2E.Tests.Builders.SpecData">
+            <summary>
+            Spec data for testing
+            </summary>
+        </member>
+        <member name="T:TaskJiraSync.E2E.Tests.Builders.TaskBuilder">
+            <summary>
+            Fluent builder for creating test tasks
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.Builders.TaskBuilder.WithId(System.String)">
+            <summary>
+            Set task ID
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.Builders.TaskBuilder.WithSummary(System.String)">
+            <summary>
+            Set task summary
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.Builders.TaskBuilder.WithJiraKey(System.String)">
+            <summary>
+            Set Jira key
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.Builders.TaskBuilder.WithStatus(System.Char)">
+            <summary>
+            Set task status
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.Builders.TaskBuilder.AsNotStarted">
+            <summary>
+            Mark as not started
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.Builders.TaskBuilder.AsInProgress">
+            <summary>
+            Mark as in progress
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.Builders.TaskBuilder.AsCompleted">
+            <summary>
+            Mark as completed
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.Builders.TaskBuilder.Build">
+            <summary>
+            Build the task data
+            </summary>
+        </member>
+        <member name="T:TaskJiraSync.E2E.Tests.Builders.TaskData">
+            <summary>
+            Task data for testing
+            </summary>
+        </member>
+        <member name="T:TaskJiraSync.E2E.Tests.Builders.WorkflowBuilder">
+            <summary>
+            Fluent builder for creating test workflows
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.Builders.WorkflowBuilder.WithName(System.String)">
+            <summary>
+            Set workflow name
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.Builders.WorkflowBuilder.WithSpec(System.String)">
+            <summary>
+            Set spec name
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.Builders.WorkflowBuilder.WithTask(TaskJiraSync.E2E.Tests.Builders.TaskData)">
+            <summary>
+            Add a task to the workflow
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.Builders.WorkflowBuilder.WithTasks(TaskJiraSync.E2E.Tests.Builders.TaskData[])">
+            <summary>
+            Add multiple tasks to the workflow
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.Builders.WorkflowBuilder.AsHappyPath">
+            <summary>
+            Set workflow type to happy path
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.Builders.WorkflowBuilder.AsFailurePath">
+            <summary>
+            Set workflow type to failure path
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.Builders.WorkflowBuilder.AsMultiTask">
+            <summary>
+            Set workflow type to multi-task
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.Builders.WorkflowBuilder.AsMultiSpec">
+            <summary>
+            Set workflow type to multi-spec
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.Builders.WorkflowBuilder.Build">
+            <summary>
+            Build the workflow data
+            </summary>
+        </member>
+        <member name="T:TaskJiraSync.E2E.Tests.Builders.WorkflowData">
+            <summary>
+            Workflow data for testing
+            </summary>
+        </member>
+        <member name="T:TaskJiraSync.E2E.Tests.Builders.WorkflowType">
+            <summary>
+            Workflow type enumeration
+            </summary>
+        </member>
+        <member name="T:TaskJiraSync.E2E.Tests.E2EWorkflowTests">
+            <summary>
+            End-to-end workflow tests for task-jira-sync system
+            Tests complete workflows from task creation through production deployment
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.E2EWorkflowTests.E2ETestInfrastructure_Initialized_SuccessfullyReady">
+            <summary>
+            Test 5.5.1.1: Verify E2E test infrastructure is properly initialized
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.E2EWorkflowTests.SpecCreation_WithValidData_CreatesSuccessfully">
+            <summary>
+            Test 5.5.1.2: Verify spec creation works correctly
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.E2EWorkflowTests.TaskStatusUpdate_WithValidTask_UpdatesSuccessfully">
+            <summary>
+            Test 5.5.1.3: Verify task status update works correctly
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.E2EWorkflowTests.JiraLinkAddition_WithValidData_AddsSuccessfully">
+            <summary>
+            Test 5.5.1.4: Verify Jira link addition works correctly
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.E2EWorkflowTests.BranchCreation_WithValidJiraKey_CreatesSuccessfully">
+            <summary>
+            Test 5.5.1.5: Verify branch creation works correctly
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.E2EWorkflowTests.PRCreation_WithValidBranch_CreatesSuccessfully">
+            <summary>
+            Test 5.5.1.6: Verify PR creation works correctly
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.E2EWorkflowTests.PRMerge_WithValidPR_MergesSuccessfully">
+            <summary>
+            Test 5.5.1.7: Verify PR merge works correctly
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.E2EWorkflowTests.SpecBuilder_WithValidData_BuildsSuccessfully">
+            <summary>
+            Test 5.5.1.8: Verify spec builder works correctly
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.E2EWorkflowTests.TaskBuilder_WithValidData_BuildsSuccessfully">
+            <summary>
+            Test 5.5.1.9: Verify task builder works correctly
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.E2EWorkflowTests.WorkflowBuilder_WithValidData_BuildsSuccessfully">
+            <summary>
+            Test 5.5.1.10: Verify workflow builder works correctly
+            </summary>
+        </member>
+        <member name="T:TaskJiraSync.E2E.Tests.FailurePathTests">
+            <summary>
+            Failure path workflow tests
+            Tests failure recovery: task creation → Jira issue → PR creation → CI/CD failure → recovery
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.FailurePathTests.FailurePath_CompleteWorkflow_RecoverySucceeds">
+            <summary>
+            Test 5.5.3.1: Complete failure path workflow with recovery
+            Task creation → Jira issue → PR creation → CI/CD failure → recovery
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.FailurePathTests.FailurePath_FailureDetection_CapturesErrorDetails">
+            <summary>
+            Test 5.5.3.2: Failure detection and logging
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.FailurePathTests.FailurePath_TaskStatusRevert_RevertsToNotStarted">
+            <summary>
+            Test 5.5.3.3: Task status revert on failure
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.FailurePathTests.FailurePath_JiraTransitionBack_TransitionsToInProgress">
+            <summary>
+            Test 5.5.3.4: Jira transition back to "In Progress" on failure
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.FailurePathTests.FailurePath_FixSuggestions_ProvidedForRecovery">
+            <summary>
+            Test 5.5.3.5: Fix suggestions provided on failure
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.FailurePathTests.FailurePath_ConfluenceSearch_FindsSimilarIssues">
+            <summary>
+            Test 5.5.3.6: Confluence search for similar issues
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.FailurePathTests.FailurePath_MultipleFailures_EachRecoveredIndependently">
+            <summary>
+            Test 5.5.3.7: Multiple failure scenarios
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.FailurePathTests.FailurePath_ScenarioExecution_CompletesSuccessfully">
+            <summary>
+            Test 5.5.3.8: Failure path scenario execution
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.FailurePathTests.FailurePath_RecoveryComment_AddedToJiraIssue">
+            <summary>
+            Test 5.5.3.9: Recovery workflow with Jira comment
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.FailurePathTests.FailurePath_AuditTrail_CompletelyTraceable">
+            <summary>
+            Test 5.5.3.10: Complete audit trail for failure recovery
+            </summary>
+        </member>
+        <member name="T:TaskJiraSync.E2E.Tests.Fixtures.GitHubFixture">
+            <summary>
+            Fixture for managing GitHub operations during E2E testing
+            Handles PR creation, merging, and branch management
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.Fixtures.GitHubFixture.CreateBranchAsync(System.String,System.String)">
+            <summary>
+            Create a test branch with Jira key
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.Fixtures.GitHubFixture.CreatePullRequestAsync(System.String,System.String,System.String)">
+            <summary>
+            Create a pull request
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.Fixtures.GitHubFixture.MergePullRequestAsync(System.Int32)">
+            <summary>
+            Merge a pull request
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.Fixtures.GitHubFixture.ClosePullRequestAsync(System.Int32)">
+            <summary>
+            Close a pull request
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.Fixtures.GitHubFixture.GetPullRequestAsync(System.Int32)">
+            <summary>
+            Get PR details
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.Fixtures.GitHubFixture.CleanupAsync">
+            <summary>
+            Clean up created branches and PRs
+            </summary>
+        </member>
+        <member name="T:TaskJiraSync.E2E.Tests.Fixtures.PullRequestDetails">
+            <summary>
+            Pull request details
+            </summary>
+        </member>
+        <member name="T:TaskJiraSync.E2E.Tests.Fixtures.SpecFixture">
+            <summary>
+            Fixture for managing spec files during E2E testing
+            Handles spec creation, modification, and cleanup
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.Fixtures.SpecFixture.CreateSpecAsync(System.String,System.ValueTuple{System.String,System.String}[])">
+            <summary>
+            Create a test spec with tasks
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.Fixtures.SpecFixture.ReadSpecAsync(System.String)">
+            <summary>
+            Read spec content
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.Fixtures.SpecFixture.UpdateTaskStatusAsync(System.String,System.String,System.Char)">
+            <summary>
+            Update task status in spec
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.Fixtures.SpecFixture.AddJiraLinkAsync(System.String,System.String,System.String)">
+            <summary>
+            Add Jira link to task
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.Fixtures.SpecFixture.DeleteSpecAsync(System.String)">
+            <summary>
+            Delete spec file
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.Fixtures.SpecFixture.CleanupAsync">
+            <summary>
+            Clean up test specs directory
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.Fixtures.SpecFixture.GenerateSpecContent(System.String,System.ValueTuple{System.String,System.String}[])">
+            <summary>
+            Generate spec content
+            </summary>
+        </member>
+        <member name="T:TaskJiraSync.E2E.Tests.Fixtures.WorkflowFixture">
+            <summary>
+            Fixture for end-to-end workflow testing
+            Manages test environment setup, teardown, and resource tracking
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.Fixtures.WorkflowFixture.InitializeAsync">
+            <summary>
+            Initialize test environment
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.Fixtures.WorkflowFixture.DisposeAsync">
+            <summary>
+            Clean up test environment and resources
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.Fixtures.WorkflowFixture.TrackCreatedSpec(System.String)">
+            <summary>
+            Track a created spec
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.Fixtures.WorkflowFixture.TrackCreatedPR(System.String)">
+            <summary>
+            Track a created PR
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.Fixtures.WorkflowFixture.TrackCreatedJiraIssue(System.String)">
+            <summary>
+            Track a created Jira issue
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.Fixtures.WorkflowFixture.TrackCreatedConfluencePage(System.String)">
+            <summary>
+            Track a created Confluence page
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.Fixtures.WorkflowFixture.InitializeTestEnvironmentAsync">
+            <summary>
+            Initialize test environment
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.Fixtures.WorkflowFixture.CleanupCreatedResourcesAsync">
+            <summary>
+            Clean up all created resources
+            </summary>
+        </member>
+        <member name="T:TaskJiraSync.E2E.Tests.HappyPathTests">
+            <summary>
+            Happy path workflow tests
+            Tests complete workflow: task creation → Jira issue → PR creation → PR merge → Jira done
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.HappyPathTests.HappyPath_CompleteWorkflow_SucceedsEndToEnd">
+            <summary>
+            Test 5.5.2.1: Complete happy path workflow
+            Task creation → Jira issue → PR creation → PR merge → Jira done
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.HappyPathTests.HappyPath_SpecCreation_TracksTasksCorrectly">
+            <summary>
+            Test 5.5.2.2: Spec creation and task tracking
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.HappyPathTests.HappyPath_JiraIssueCreation_LinksCorrectly">
+            <summary>
+            Test 5.5.2.3: Jira issue creation and linking
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.HappyPathTests.HappyPath_PRCreation_ManagesBranchesCorrectly">
+            <summary>
+            Test 5.5.2.4: PR creation and branch management
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.HappyPathTests.HappyPath_PRMerge_TracksCommitCorrectly">
+            <summary>
+            Test 5.5.2.5: PR merge and commit tracking
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.HappyPathTests.HappyPath_TaskStatusProgression_UpdatesCorrectly">
+            <summary>
+            Test 5.5.2.6: Task status progression through workflow
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.HappyPathTests.HappyPath_WorkflowBuilder_CreatesCorrectData">
+            <summary>
+            Test 5.5.2.7: Workflow builder creates correct workflow data
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.HappyPathTests.HappyPath_MultipleTasksInSpec_AllCompleteSuccessfully">
+            <summary>
+            Test 5.5.2.8: Complete workflow with multiple tasks
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.HappyPathTests.HappyPath_ResourceTracking_TracksAllResources">
+            <summary>
+            Test 5.5.2.9: Workflow resource tracking
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.HappyPathTests.HappyPath_ScenarioExecution_CompletesSuccessfully">
+            <summary>
+            Test 5.5.2.10: Happy path scenario execution
+            </summary>
+        </member>
+        <member name="T:TaskJiraSync.E2E.Tests.JiraIssueDetails">
+            <summary>
+            Jira issue details for testing
+            </summary>
+        </member>
+        <member name="T:TaskJiraSync.E2E.Tests.MultiSpecTests">
+            <summary>
+            End-to-end tests for multiple specs
+            Verifies that multiple specs sync independently without cross-spec interference
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.MultiSpecTests.MultipleSpecs_CreateIndependentJiraIssues_AllSpecsSync">
+            <summary>
+            Test: Multiple specs create independent Jira issues
+            Verifies that each spec creates its own Jira issue and they don't interfere
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.MultiSpecTests.MultipleSpecs_EachPRTransitionsCorrectIssue_NoMixup">
+            <summary>
+            Test: Multiple specs with independent PR creation
+            Verifies that PRs created for different specs transition correct Jira issues
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.MultiSpecTests.MultipleSpecs_MergingOneSpecDoesntAffectOthers_IndependentStates">
+            <summary>
+            Test: Multiple specs with selective PR merges
+            Verifies that merging one spec's PR doesn't affect other specs
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.MultiSpecTests.MultipleSpecs_ConcurrentOperations_AllOperationsSucceed_NoRaceConditions">
+            <summary>
+            Test: Multiple specs with concurrent operations
+            Verifies that concurrent operations on different specs don't interfere
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.MultiSpecTests.MultipleSpecs_WithDifferentTaskCounts_SyncIndependently">
+            <summary>
+            Test: Multiple specs with different task counts
+            Verifies that specs with different numbers of tasks sync independently
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.MultiSpecTests.MultipleSpecs_WithAuditTrail_EachSpecHasIndependentTrail">
+            <summary>
+            Test: Multiple specs with audit trail verification
+            Verifies that each spec maintains independent audit trail
+            </summary>
+        </member>
+        <member name="T:TaskJiraSync.E2E.Tests.MultiTaskTests">
+            <summary>
+            End-to-end tests for multiple tasks in the same spec
+            Verifies that multiple tasks sync independently without interference
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.MultiTaskTests.MultipleTasksInSpec_CreateIndependentJiraIssues_AllTasksSync">
+            <summary>
+            Test: Multiple tasks in same spec sync independently
+            Verifies that each task creates its own Jira issue and syncs independently
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.MultiTaskTests.MultipleTasksWithPRs_EachPRTransitionsCorrectIssue_NoMixup">
+            <summary>
+            Test: Multiple tasks with independent PR creation
+            Verifies that PRs created for different tasks transition correct Jira issues
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.MultiTaskTests.MultipleTasksWithStaggeredMerges_EachMergeIndependent_NoInterference">
+            <summary>
+            Test: Multiple tasks with staggered PR merges
+            Verifies that merging one PR doesn't affect other tasks
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.MultiTaskTests.MultipleTasksWithSelectiveMerges_UnmergedTasksUnaffected_IndependentStates">
+            <summary>
+            Test: Multiple tasks with selective merges
+            Verifies that merging some tasks doesn't affect unmerged tasks
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.MultiTaskTests.MultipleTasksWithStatusUpdates_EachTaskUpdatesIndependently_NoBleed">
+            <summary>
+            Test: Multiple tasks with task status updates
+            Verifies that updating one task's status doesn't affect others
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.MultiTaskTests.MultipleTasksWithDifferentFailures_EachFailureIndependent_NoSpread">
+            <summary>
+            Test: Multiple tasks with different failure scenarios
+            Verifies that failure in one task doesn't affect others
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.MultiTaskTests.MultipleTasksWithConcurrentOperations_AllOperationsSucceed_NoRaceConditions">
+            <summary>
+            Test: Multiple tasks with concurrent operations
+            Verifies that concurrent operations on different tasks don't interfere
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.MultiTaskTests.MultipleTasksWithAuditTrail_EachTaskHasIndependentTrail_FullTraceability">
+            <summary>
+            Test: Multiple tasks with audit trail verification
+            Verifies that each task maintains independent audit trail
+            </summary>
+        </member>
+        <member name="T:TaskJiraSync.E2E.Tests.Scenarios.FailurePathScenario">
+            <summary>
+            Failure path workflow scenario
+            Tests failure recovery: task creation → Jira issue → PR creation → CI/CD failure → recovery
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.Scenarios.FailurePathScenario.ExecuteAsync">
+            <summary>
+            Execute the failure path workflow
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.Scenarios.FailurePathScenario.VerifyAsync">
+            <summary>
+            Verify the failure path workflow results
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.Scenarios.FailurePathScenario.CleanupAsync">
+            <summary>
+            Clean up scenario resources
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.Scenarios.FailurePathScenario.Step1_CreateSpecWithTaskAsync">
+            <summary>
+            Step 1: Create spec with task
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.Scenarios.FailurePathScenario.Step2_VerifyJiraIssueCreatedAsync">
+            <summary>
+            Step 2: Verify Jira issue created
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.Scenarios.FailurePathScenario.Step3_CreatePRWithJiraKeyAsync">
+            <summary>
+            Step 3: Create PR with Jira key
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.Scenarios.FailurePathScenario.Step4_VerifyJiraTransitionedToInReviewAsync">
+            <summary>
+            Step 4: Verify Jira transitioned to "In Review"
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.Scenarios.FailurePathScenario.Step5_SimulateCIDCDFailureAsync">
+            <summary>
+            Step 5: Simulate CI/CD failure
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.Scenarios.FailurePathScenario.Step6_TriggerFailureRecoveryAsync">
+            <summary>
+            Step 6: Trigger failure recovery
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.Scenarios.FailurePathScenario.Step7_VerifyRecoveryActionsAsync">
+            <summary>
+            Step 7: Verify recovery actions
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.Scenarios.FailurePathScenario.GetJiraIssueAsync(System.String)">
+            <summary>
+            Override GetJiraIssueAsync to use stateful Jira status tracking
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.Scenarios.FailurePathScenario.SimulateJiraTransition(System.String,System.String)">
+            <summary>
+            Simulate Jira status transition
+            </summary>
+        </member>
+        <member name="T:TaskJiraSync.E2E.Tests.Scenarios.HappyPathScenario">
+            <summary>
+            Happy path workflow scenario
+            Tests complete workflow: task creation → Jira issue → PR creation → PR merge → Jira done
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.Scenarios.HappyPathScenario.ExecuteAsync">
+            <summary>
+            Execute the happy path workflow
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.Scenarios.HappyPathScenario.VerifyAsync">
+            <summary>
+            Verify the happy path workflow results
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.Scenarios.HappyPathScenario.CleanupAsync">
+            <summary>
+            Clean up scenario resources
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.Scenarios.HappyPathScenario.Step1_CreateSpecWithTaskAsync">
+            <summary>
+            Step 1: Create spec with task
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.Scenarios.HappyPathScenario.Step2_VerifyJiraIssueCreatedAsync">
+            <summary>
+            Step 2: Verify Jira issue created
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.Scenarios.HappyPathScenario.Step3_CreatePRWithJiraKeyAsync">
+            <summary>
+            Step 3: Create PR with Jira key
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.Scenarios.HappyPathScenario.Step4_VerifyJiraTransitionedToInReviewAsync">
+            <summary>
+            Step 4: Verify Jira transitioned to "In Review"
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.Scenarios.HappyPathScenario.Step5_MergePRAsync">
+            <summary>
+            Step 5: Merge PR
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.Scenarios.HappyPathScenario.Step6_VerifyJiraTransitionedToDoneAsync">
+            <summary>
+            Step 6: Verify Jira transitioned to "Done"
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.Scenarios.HappyPathScenario.GetJiraIssueAsync(System.String)">
+            <summary>
+            Override GetJiraIssueAsync to use stateful Jira status tracking
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.Scenarios.HappyPathScenario.SimulateJiraTransition(System.String,System.String)">
+            <summary>
+            Simulate Jira status transition
+            </summary>
+        </member>
+        <member name="T:TaskJiraSync.E2E.Tests.Scenarios.WorkflowScenario">
+            <summary>
+            Base class for workflow test scenarios
+            Provides common functionality for all E2E workflow tests
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.Scenarios.WorkflowScenario.ExecuteAsync">
+            <summary>
+            Execute the workflow scenario
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.Scenarios.WorkflowScenario.VerifyAsync">
+            <summary>
+            Verify the workflow scenario results
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.Scenarios.WorkflowScenario.CleanupAsync">
+            <summary>
+            Clean up scenario resources
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.Scenarios.WorkflowScenario.WaitForJiraIssueAsync(System.String,System.String,System.Int32)">
+            <summary>
+            Wait for Jira issue to be created
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.Scenarios.WorkflowScenario.GetJiraIssueAsync(System.String)">
+            <summary>
+            Get Jira issue details
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.Scenarios.WorkflowScenario.CreateTestPRAsync(System.String)">
+            <summary>
+            Create a test PR
+            </summary>
+        </member>
+        <member name="M:TaskJiraSync.E2E.Tests.Scenarios.WorkflowScenario.MergePRAsync(System.Int32)">
+            <summary>
+            Merge a PR
+            </summary>
+        </member>
+        <member name="T:TaskJiraSync.E2E.Tests.Scenarios.JiraIssueDetails">
+            <summary>
+            Jira issue details
+            </summary>
+        </member>
+    </members>
+</doc>

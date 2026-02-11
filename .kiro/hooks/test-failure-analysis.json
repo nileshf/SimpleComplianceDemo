@@ -1,0 +1,13 @@
+{
+    "name": "Kiro Test Failure Analysis",
+    "version": "1.0.0",
+    "description": "Kiro analyzes test failures and suggests fixes",
+    "when": {
+        "type": "postToolUse",
+        "toolTypes": "shell"
+    },
+    "then": {
+        "type": "askAgent",
+        "prompt": "If the command output shows test failures, analyze them and:\n\n1. **Identify Root Cause**\n   - What is the underlying issue?\n   - Which code is causing the failure?\n   - Why is the test failing?\n\n2. **Explain the Failure**\n   - What was expected?\n   - What actually happened?\n   - Why is there a mismatch?\n\n3. **Suggest Fix**\n   - Provide specific code changes\n   - Include line numbers\n   - Show before/after code\n\n4. **Prevent Regression**\n   - Recommend additional tests\n   - Suggest edge cases to cover\n   - Identify similar potential issues\n\nProvide code snippets for the fix. Be specific and actionable."
+    }
+}

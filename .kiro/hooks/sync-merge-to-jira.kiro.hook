@@ -1,0 +1,13 @@
+{
+  "enabled": true,
+  "name": "Sync Merge to Jira",
+  "description": "When a PR is merged to main, extract the Jira key from the branch name and transition the Jira issue to 'Done'. Update tasks.md status to Completed and update Confluence with the completed feature.",
+  "version": "1",
+  "when": {
+    "type": "userTriggered"
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "A PR has been merged to main. Extract the Jira key from the branch name (format: feature/JIRA-KEY-description). Use MCP Jira tools to transition the issue to 'Done' and add a comment with the merge details. Update tasks.md to change the task status from [-] to [x] for the matching Jira key. Update Confluence 'Completed Features' page with the completed feature entry including Jira link, PR link, and commit link.\""
+  }
+}

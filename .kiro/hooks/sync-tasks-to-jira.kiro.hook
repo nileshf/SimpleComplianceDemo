@@ -1,0 +1,16 @@
+{
+  "enabled": true,
+  "name": "Sync Spec Tasks to Jira",
+  "description": "When tasks.md files are edited in spec folders, ask Kiro to create corresponding Jira issues and link them",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      ".kiro/specs/*/tasks.md"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Review the edited tasks.md file. For any new tasks that don't have Jira issue links yet (look for tasks without [JIRA-XXX] or similar links in comments), create corresponding Jira issues and update the task file with the issue links. Include the Jira issue key in a comment on each task like: `<!-- JIRA: PROJ-123 -->`"
+  }
+}

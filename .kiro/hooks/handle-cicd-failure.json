@@ -1,0 +1,12 @@
+{
+    "name": "Handle CI/CD Failure",
+    "version": "1.0.0",
+    "description": "Automate recovery when CI/CD pipeline fails. Reverts task status, transitions Jira back to 'In Progress', and provides fix suggestions.",
+    "when": {
+        "type": "userTriggered"
+    },
+    "then": {
+        "type": "askAgent",
+        "prompt": "A CI/CD pipeline has failed. Extract the failure details including error type, error message, and branch name. Extract the JIRA key from the branch name using regex pattern [A-Z]+-\\d+. Revert the corresponding task in tasks.md from status [x] back to [ ] (In Progress). Get the issue details and available transitions. Transition the Jira issue back to 'In Progress' status. Add a detailed failure analysis comment with error details and recovery steps. Search Confluence for similar failure patterns and post-mortems. Generate step-by-step fix suggestions based on historical patterns. Provide actionable recommendations for resolving the failure."
+    }
+}
